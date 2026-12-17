@@ -50,3 +50,21 @@ hugo --minify
 ```
 
 `public/` に出力されます。
+
+## ビルド確認（CI）
+
+PR を出すと、GitHub Actions（`.github/workflows/build.yml`）が次を行います。デプロイはしません。
+
+- Hugo でビルドする。警告が 1 件でもあれば失敗にする
+- 旧サイト（master ブランチの HTML）と比較する（`scripts/compare-with-old-site.py`）
+- ビルド結果を Actions の実行結果に保存する（7 日間。画面の Artifacts から `site` をダウンロードできる）
+
+手元で比較する場合:
+
+```
+git worktree add /tmp/old-site master
+hugo --minify
+python3 scripts/compare-with-old-site.py /tmp/old-site public
+```
+
+比較スクリプトは、旧サイトにあったページ、画像、見出しの ID、記事の本文が新サイトでも同じかを確かめ、想定外の差分があれば失敗します。意図した差分はスクリプト内の `KNOWN_POST_DIFFS` に理由とともに書いてあります。サイトの切り替えが済んだら削除します。

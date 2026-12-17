@@ -47,13 +47,17 @@ NEW_ONLY_ALLOWED = [
 # 中身まで同じであることを確かめるファイル
 BINARY_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg", ".webp")
 
-# タイトルの意図した変更（移行計画 12章 5 番: 旧サイトのアーカイブのタイトルが「の記事」になる不具合の修正）
+# タイトルの意図した変更
+# - アーカイブ: 旧サイトのタイトルが「の記事」になる不具合の修正（移行計画 12章 5 番）
+# - タグ PSP(Vita): 表記を PSP Vita に変更（移行計画 Q4）
 def expected_title(path, old_title):
     if re.match(r"^blog/\d{4}/(\d{2}/(\d{2}/)?)?(page/\d+/)?index\.html$", path):
         m = re.match(r"^blog/(\d{4})/(?:(\d{2})/(?:(\d{2})/)?)?", path)
         y, mo, d = m.groups()
         label = f"{y}年" + (f"{mo}月" if mo else "") + (f"{d}日" if d else "")
         return f"{label}の記事 - yuukiar.co"
+    if path.startswith("blog/tags/psp-vita/"):
+        return old_title.replace("PSP(Vita)", "PSP Vita")  # 移行計画 Q4（URL は変えずに表記だけ変更）
     return old_title
 
 # 記事本文の意図した差分。キーは記事のパス、値は {確認項目: 理由}。
@@ -79,11 +83,6 @@ KNOWN_POST_DIFFS = {
     },
 }
 
-# 旧サイトの時点で切れていたリンク（記事の内容は変えない方針のため、そのままにしている）
-KNOWN_BROKEN_LINKS = {
-    ("blog/2012/10/18/popup-password-dialog-on-iphone-solve/index.html", "/blog/2012/10/18/popup-password-dialog-on-iphone/"):
-        "記事の実際の日付は 2012/10/06。旧サイトでもリンク切れだった",
-}
 
 POST_PATH = re.compile(r"^blog/\d{4}/\d{2}/\d{2}/[^/]+/index\.html$")
 COUNTED_TAGS = ["a", "img", "li", "pre", "code", "table", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "iframe", "script"]
@@ -105,7 +104,7 @@ def read(path):
 
 
 def title_of(doc):
-    m = re.search(r"<title>(.*?)</title>", doc, re.S)
+    m = re.search(r"<title>(.*?)</title>", doc, re.S | re.I)
     return html.unescape(m.group(1)).strip() if m else None
 
 
@@ -137,6 +136,29 @@ class Collector(HTMLParser):
 
     def result(self):
         return self.counts, self.ids, re.sub(r"\s+", "", "".join(self.text))
+
+
+class LinkCollector(HTMLParser):
+    """リンク（href、src）と要素の id を集める。圧縮して引用符を省いた HTML でも動くように、正規表現ではなく構文解析で読む。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.refs = []
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if k in ("href", "src") and v:
+                self.refs.append(v)
+            elif k == "id" and v:
+                self.ids.add(v)
+
+
+def links(doc):
+    c = LinkCollector()
+    c.feed(doc)
+    c.close()
+    return c
 
 
 class BodyExtractor(HTMLParser):
@@ -217,10 +239,8 @@ def main(old_root, new_root):
     html_files = sorted(f for f in old_files & new_files if f.endswith(".html"))
     for f in html_files:
         old_doc = read(os.path.join(old_root, f))
-        if 'http-equiv="refresh"' in old_doc or "http-equiv=refresh" in old_doc:
-            continue
         new_doc = read(os.path.join(new_root, f))
-        if 'http-equiv="refresh"' in new_doc or "http-equiv=refresh" in new_doc:
+        if re.search(r'http-equiv="?refresh', new_doc, re.I):
             continue  # 転送ページ（/info/ など）
         want = expected_title(f, title_of(old_doc))
         got = title_of(new_doc)
@@ -255,28 +275,77 @@ def main(old_root, new_root):
             if k not in found:
                 notes.append(f"[差分の記載が古い] {f} {k}: 差分がなくなった。KNOWN_POST_DIFFS から外す")
         # 記事内の #見出し へのリンク
-        new_doc = read(os.path.join(new_root, f))
-        ids = {html.unescape(i) for i in re.findall(r'\sid="([^"]*)"', new_doc)}
-        for a in re.findall(r'href="#([^"]+)"', nb):
-            if html.unescape(urllib.parse.unquote(a)) not in ids:
-                errors.append(f"[ページ内リンク切れ] {f}: #{a}")
 
     # 5. 新サイト内のリンク切れ
+    #    #見出し へのリンクは、リンク先のページにその id があるかも確かめる
+    #    旧サイトの同じページでも切れていたリンクは、記事の内容を変えない方針のためそのままにし、記録だけする
+    page_ids = {}
+
+    def ids_of(root, path):
+        key = (root, path)
+        if key not in page_ids:
+            full = os.path.join(root, path)
+            page_ids[key] = links(read(full)).ids if os.path.exists(full) else None
+        return page_ids[key]
+
+    old_refs = {}
+
+    def old_links_of(page):
+        # 旧サイトのページにあったリンクを (パス, #の後ろ) の組で返す
+        if page not in old_refs:
+            refs = set()
+            for ref in links(read(os.path.join(old_root, page))).refs:
+                ref = re.sub(r"^https?://yuukiar\.co", "", ref)
+                if ref.startswith("#"):
+                    ref = "/" + page[: -len("index.html")] + ref
+                if not ref.startswith("/") or ref.startswith("//"):
+                    continue
+                r, _, frag = ref.partition("#")
+                r = urllib.parse.unquote(r.split("?")[0]).lstrip("/")
+                if r == "" or r.endswith("/"):
+                    r += "index.html"
+                refs.add((r, urllib.parse.unquote(frag) if frag else None))
+            old_refs[page] = refs
+        return old_refs[page]
+
+    def broken_in_old_too(page, path, fragment):
+        if not os.path.exists(os.path.join(old_root, page)):
+            return False
+        if (path, fragment) not in old_links_of(page):
+            return False  # 旧サイトのこのページには、このリンクがなかった
+        if not os.path.exists(os.path.join(old_root, path)):
+            return True
+        if fragment is None or not path.endswith(".html"):
+            return False
+        return fragment not in ids_of(old_root, path)
+
+    fragments = 0
     for f in sorted(n for n in new_files if n.endswith(".html")):
-        doc = read(os.path.join(new_root, f))
-        for ref in re.findall(r'(?:href|src)="(/[^"#?]*)', doc):
-            if ref.startswith("//"):
+        for ref in links(read(os.path.join(new_root, f))).refs:
+            if ref.startswith("#"):
+                ref = "/" + f[: -len("index.html")] + ref if f.endswith("index.html") else "/" + f + ref
+            if not ref.startswith("/") or ref.startswith("//"):
                 continue
+            ref, _, fragment = ref.partition("#")
+            ref = ref.split("?")[0]
             path = urllib.parse.unquote(ref).lstrip("/")
             if path == "" or path.endswith("/"):
                 path += "index.html"
+            fragment = urllib.parse.unquote(fragment) if fragment else None
+            if path in new_files and fragment and path.endswith(".html"):
+                fragments += 1
+                if fragment not in ids_of(new_root, path):
+                    if broken_in_old_too(f, path, fragment):
+                        notes.append(f"[旧サイトでも切れていたリンク] {f}: {ref}#{fragment}")
+                    else:
+                        errors.append(f"[見出しへのリンク切れ] {f}: {ref}#{fragment}")
             if path not in new_files:
-                if (f, ref) in KNOWN_BROKEN_LINKS:
-                    notes.append(f"[既知のリンク切れ] {f}: {ref}（{KNOWN_BROKEN_LINKS[(f, ref)]}）")
+                if broken_in_old_too(f, path, None):
+                    notes.append(f"[旧サイトでも切れていたリンク] {f}: {ref}")
                 else:
                     errors.append(f"[リンク切れ] {f}: {ref}")
 
-    print(f"旧サイトのファイル {len(old_files)} 件、うち HTML {len(html_files)} 件、記事 {len(posts)} 件を確認しました。")
+    print(f"旧サイトのファイル {len(old_files)} 件、うち HTML {len(html_files)} 件、記事 {len(posts)} 件、見出しへのリンク {fragments} 件を確認しました。")
     for n in notes:
         print(n)
     if errors:

@@ -1,0 +1,59 @@
+# ビルド確認: PR ごとに Hugo でビルドし、旧サイトとの比較を行う。デプロイはしない（移行計画 PR-1）。
+name: ビルド確認
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+# 読み取りだけ
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Hugo を上げるときは、この 2 行を変える。チェックサムは
+      # https://github.com/gohugoio/hugo/releases の hugo_<版>_checksums.txt にある
+      # hugo_<版>_linux-amd64.tar.gz の行
+      HUGO_VERSION: 0.172.3
+      HUGO_SHA256: b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Hugo を入れる（公式の配布物をチェックサムで検証）
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hugo"
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP/hugo" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: ビルド（警告があれば失敗にする）
+        run: hugo --minify --panicOnWarning
+
+      - name: 旧サイト（master ブランチ）を取得
+        run: |
+          git fetch --depth=1 origin master
+          mkdir "$RUNNER_TEMP/old-site"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/old-site"
+
+      - name: 旧サイトと比較
+        run: python3 scripts/compare-with-old-site.py "$RUNNER_TEMP/old-site" public
+
+      - name: ビルド結果を保存（Actions の実行結果からダウンロードできる）
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: public/
+          retention-days: 7
