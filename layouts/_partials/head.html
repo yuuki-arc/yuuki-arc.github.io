@@ -7,6 +7,7 @@
 {{ $title := printf "%s - %s" $name site.Title }}
 {{ $description := site.Params.description }}
 <meta charset="utf-8">
+{{ partial "csp.html" . }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
@@ -36,3 +37,7 @@
 {{ with resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end }}
+{{- /* Google Analytics 4。測定 ID が設定されていて、本番用のビルド（hugo、hugo server ではない）のときだけ出力する */}}
+{{ with site.Params.ga4MeasurementID }}{{ if hugo.IsProduction }}
+<script src="/js/ga.js" data-id="{{ . }}" async></script>
+{{ end }}{{ end }}

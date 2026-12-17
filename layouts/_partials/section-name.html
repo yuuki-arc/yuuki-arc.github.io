@@ -1,0 +1,2 @@
+{{- /* 見出しの帯とパンくずに出すページの区分 */ -}}
+{{- if eq .Section "apps" }}Apps{{ else if and .IsPage (eq .Section "") }}{{ .Title }}{{ else }}Blog{{ end -}}

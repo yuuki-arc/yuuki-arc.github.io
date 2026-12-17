@@ -17,6 +17,8 @@ capitalizeListTitles = false
   githubURL = 'https://github.com/yuuki-arc'
   # この日付より前の記事は、フィードの <id> を旧サイトと同じ http:// の形で出力する
   feedLegacyIDBefore = '2016-01-01'
+  # Google Analytics 4 の測定 ID（G- で始まる値。公開ページに載る値で、秘密情報ではない）。空なら解析タグを出力しない
+  ga4MeasurementID = ''
 
 [pagination]
   pagerSize = 4

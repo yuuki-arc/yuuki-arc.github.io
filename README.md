@@ -54,6 +54,14 @@ tags: ["Mac", "Hugo"]
 | `assets/icons/` | アイコン（Font Awesome Free の SVG、CC BY 4.0。フッターにクレジットを表示） |
 | `layouts/_markup/render-link.html` | 記事内の外部サイトへのリンクを新しいタブで開く |
 
+## アクセス解析とセキュリティ設定
+
+- アクセス解析は Google Analytics 4。`hugo.toml` の `params.ga4MeasurementID` に測定 ID（`G-` で始まる）を入れると有効になる。空なら計測タグを出さない
+- 計測タグは本番ビルド（`hugo` コマンド）のときだけ出力し、さらに `static/js/ga.js` がホスト名 `yuukiar.co` のときだけ読み込む。`hugo server` や PR のビルド結果では計測しない
+- 測定 ID を入れると、フッターに説明ページ（`/privacy/`、`content/privacy.md`）へのリンクが出る
+- 各ページは `<meta>` の Content-Security-Policy で、読み込めるスクリプトや画像の取得先を自サイトと Google Analytics に限っている（`layouts/_partials/csp.html`）
+- X や Facebook の投稿を埋め込む記事だけ、前付けに `embeds: ["x"]` または `embeds: ["facebook"]` を書いて取得先を追加で許可する。YouTube の埋め込みは全ページで許可している
+
 ## ビルド
 
 ```

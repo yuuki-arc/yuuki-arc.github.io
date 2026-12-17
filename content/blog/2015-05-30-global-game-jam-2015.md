@@ -3,6 +3,7 @@ title: "「Global Game Jam 2015」に参加しました／DEAD EYE LANDの体験
 date: 2015-05-30T13:20:00+09:00
 slug: "global-game-jam-2015"
 tags: ["Games", "Unity3D"]
+embeds: ["facebook"]  # この記事だけ Facebook の埋め込みを CSP で許可する
 ---
 
 ![DEAD EYE LAND](/img/2015-05-30/dead_eye_land_ggj2015_.png)
