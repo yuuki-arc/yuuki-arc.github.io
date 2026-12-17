@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="post-title">{{ .Title }}</h1>
+  {{ partial "post-meta.html" . }}
+  {{ partial "share.html" . }}
+  <div class="content" data-article-body>{{ .Content }}</div>
+  {{ partial "share.html" . }}
+  {{ if eq .Section "blog" }}
+  {{ with site.RegularPages.Related . | first 3 }}
+  <section class="related">
+    <h3>関連記事</h3>
+    <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  <nav class="pagination">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">‹ {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} ›</a>{{ else }}<span></span>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}
+{{ define "sidebar" }}{{ if eq .Section "blog" }}{{ partial "sidebar.html" . }}{{ end }}{{ end }}

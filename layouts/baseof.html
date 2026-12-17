@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="/">{{ site.Title }}</a>
+      <nav>
+        {{ range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+  <div class="container layout">
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ block "sidebar" . }}{{ partial "sidebar.html" . }}{{ end }}
+  </div>
+  <footer class="site-footer">
+    <div class="container">© 2012–{{ now.Year }} {{ site.Params.author }}</div>
+  </footer>
+</body>
+</html>

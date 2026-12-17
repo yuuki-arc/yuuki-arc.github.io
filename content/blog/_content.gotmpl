@@ -1,0 +1,17 @@
+{{/* 記事ファイル名（YYYY-MM-DD-slug.md）から /blog/YYYY/、/blog/YYYY/MM/、/blog/YYYY/MM/DD/ を生成する */}}
+{{ $seen := newScratch }}
+{{ range os.ReadDir "content/blog" }}
+  {{ $m := findRE `^\d{4}-\d{2}-\d{2}` .Name 1 }}
+  {{ if $m }}
+    {{ $d := index $m 0 }}
+    {{ $y := substr $d 0 4 }}{{ $mo := substr $d 5 2 }}{{ $da := substr $d 8 2 }}
+    {{ range slice (dict "path" $y "title" (printf "%s年" $y) "period" $y)
+                   (dict "path" (printf "%s/%s" $y $mo) "title" (printf "%s年%s月" $y $mo) "period" (printf "%s-%s" $y $mo))
+                   (dict "path" (printf "%s/%s/%s" $y $mo $da) "title" (printf "%s年%s月%s日" $y $mo $da) "period" $d) }}
+      {{ if not ($seen.Get .path) }}
+        {{ $seen.Set .path true }}
+        {{ $.AddPage (dict "kind" "section" "path" .path "title" .title "layout" "archive" "params" (dict "period" .period)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

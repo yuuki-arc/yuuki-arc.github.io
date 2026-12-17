@@ -1,0 +1,9 @@
+<p class="post-meta">
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+  {{ with .GetTerms "tags" }}
+  <span class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</span>
+  {{ end }}
+  {{ with .Params.labels }}
+  <span class="tags">{{ range . }}<span>{{ . }}</span>{{ end }}</span>
+  {{ end }}
+</p>

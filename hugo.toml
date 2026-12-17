@@ -1,0 +1,76 @@
+baseURL = 'https://yuukiar.co/'
+title = 'yuukiar.co'
+locale = 'ja'
+defaultContentLanguage = 'ja'
+hasCJKLanguage = true
+enableRobotsTXT = true
+timeZone = 'Asia/Tokyo'
+disableKinds = ['rss']
+capitalizeListTitles = false
+
+[params]
+  description = '夕希／ユウキのブログ。個人的に興味のある開発関連を中心に書いていきます。'
+  keywords = 'スマホゲーム開発,Web開発,Cocos2d-x,PHP,Ruby on Rails'
+  author = 'yuuki-arc'
+  twitterAccount = '@yuuki_arc'
+  twitterURL = 'https://twitter.com/yuuki_arc'
+  githubURL = 'https://github.com/yuuki-arc'
+  # この日付より前の記事は、フィードの <id> を旧サイトと同じ http:// の形で出力する
+  feedLegacyIDBefore = '2016-01-01'
+
+[pagination]
+  pagerSize = 4
+
+[taxonomies]
+  tag = 'tags'
+
+# 旧サイト（Middleman）と同じ URL を維持する
+[permalinks.page]
+  blog = '/blog/:year/:month/:day/:slug/'
+[permalinks.taxonomy]
+  tags = '/blog/tags/'
+[permalinks.term]
+  tags = '/blog/tags/:slug/'
+
+# /feed.xml（Atom）
+[mediaTypes.'application/atom+xml']
+  suffixes = ['xml']
+[outputFormats.feed]
+  mediaType = 'application/atom+xml'
+  baseName = 'feed'
+  isPlainText = false
+  rel = 'alternate'
+[outputs]
+  home = ['html', 'feed']
+  section = ['html']
+  taxonomy = ['html']
+  term = ['html']
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  style = 'github'
+
+# 旧サイトと同じナビ（Apps はアプリの紹介ページへ直接リンクする）
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+[[menus.main]]
+  name = 'Apps'
+  pageRef = '/apps/mikumo-burst'
+  weight = 20
+
+# 旧サイトは画像を /img/ と、/blog/images/・/apps/images/ の両方で公開していた。
+# リポジトリ内のファイルは static/img/ の 1 か所のまま、旧パスにも同じ画像を出力する。
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+[[module.mounts]]
+  source = 'static/img'
+  target = 'static/blog/images'
+  files = ['20*/**']
+[[module.mounts]]
+  source = 'static/img'
+  target = 'static/apps/images'
+  files = ['common/**', 'mikumo-burst/**']

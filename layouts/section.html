@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ if eq .Section "blog" }}
+<h1 class="page-header">{{ .Title }}</h1>
+{{ partial "post-list.html" (.Paginate .RegularPages 10) }}
+{{ else }}
+<article class="post">
+  <h1 class="post-title">{{ .Title }}</h1>
+  <div class="content">{{ .Content }}</div>
+</article>
+{{ end }}
+{{ end }}
+{{ define "sidebar" }}{{ if eq .Section "blog" }}{{ partial "sidebar.html" . }}{{ end }}{{ end }}

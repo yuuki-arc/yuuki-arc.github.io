@@ -1,0 +1,30 @@
+{{/* タイトルの形式は旧サイトと同じ「ページ名 - yuukiar.co」 */}}
+{{ $name := .Title }}
+{{ if .IsHome }}{{ $name = "Blog" }}
+{{ else if or (eq .Kind "term") .Params.period }}{{ $name = printf "%sの記事" .Title }}
+{{ else if eq .Kind "404" }}{{ $name = "404 Not Found" }}
+{{ end }}
+{{ $title := printf "%s - %s" $name site.Title }}
+{{ $description := site.Params.description }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="keywords" content="{{ site.Params.keywords }}">
+<meta name="description" content="{{ $description }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="{{ site.Params.twitterAccount }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="ja_JP">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.Title }}">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-touch-icon-152x152.png">
+{{ with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
