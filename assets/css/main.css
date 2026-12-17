@@ -125,9 +125,9 @@ img { height: auto; }
 }
 .post-title::after {
   content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 3px; background: var(--green);
-  transition: width .4s var(--ease);
+  transition: width .6s var(--ease);
 }
-.post-summary:hover .post-title::after { width: 120px; }
+.post-summary:hover .post-title::after, .post-summary:focus-within .post-title::after { width: 100%; } /* カーソルを載せると右端まで伸びる */
 .post-title a, .post-full .post-title { color: var(--green-dark); }
 .post-title a:hover { color: var(--green); text-decoration: none; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 18px; font-size: 15px; }
