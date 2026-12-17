@@ -103,6 +103,7 @@ Tobii EyeXの会社（トビー・テクノロジー）の方もきていて、�
 
 イベント終了後にトビーの方とお話していて、どういう反応になるかドキドキしましたが、幸いトビーの方にも好評でした！
 
+<div id="fb-root"></div><script async defer crossorigin="anonymous" src="https://connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v26.0"></script>
 <div class="fb-post" data-href="https://www.facebook.com/tobii.jp/posts/752928928125351:0" data-width="466"><div class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/tobii.jp/posts/752928928125351:0">投稿</a> by <a href="https://www.facebook.com/tobii.jp">トビー・テクノロジー　Tobii Technology</a>.</div></div>
 
 

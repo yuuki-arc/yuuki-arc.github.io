@@ -18,8 +18,7 @@ WebstagramというパソコンからInstagramを見れるサービスがあり�
 
 &darr;みたいなイメージです！
 
-<div style="padding:5px;border:1px solid #333333;width:195px;"><iframe allowtransparency="true" frameborder="0" scrolling="no" src="http://widget.stagram.com/in/yuuki_arc/?s=50&amp;w=3&amp;h=4&amp;b=1&amp;p=5" style="border:none;overflow:hidden;width:195px; height: 260px"></iframe><!-- Webstagram - web.stagram.com --><br />
-  <iframe frameborder="0" src="http://widget.stagram.com/follow/yuuki_arc" style="height:27px;"></iframe>
-</div>
+[Webstagram のブログパーツ（yuuki_arc）](http://widget.stagram.com/in/yuuki_arc/?s=50&w=3&h=4&b=1&p=5)  
+[Webstagram のフォローボタン（yuuki_arc）](http://widget.stagram.com/follow/yuuki_arc)
 
 よかったらフォローしてくださいなー。

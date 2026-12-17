@@ -6,7 +6,7 @@
   <div class="content">{{ .Content }}</div>
   {{ partial "share.html" . }}
   {{ if eq .Section "blog" }}
-  {{ with site.RegularPages.Related . | first 5 }}
+  {{ with site.RegularPages.Related . | first 3 }}
   <section class="related">
     <h3>関連記事</h3>
     <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>

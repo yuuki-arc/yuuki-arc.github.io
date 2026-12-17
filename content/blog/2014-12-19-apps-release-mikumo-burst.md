@@ -51,6 +51,7 @@ iOS版も申請中なので近々iOSでもプレイできるようになると�
 イメージはこのはちゃんがツイートしてたのがまさにそうでしたｗ
 
 <blockquote class="twitter-tweet" lang="ja" data-conversation="none"><p><a href="https://twitter.com/yuuki_arc">@yuuki_arc</a> <a href="https://twitter.com/MikumoAnzu">@MikumoAnzu</a> 高橋名人にやってもらいたい。</p>&mdash; 美雲このは (@MikumoConoHa) <a href="https://twitter.com/MikumoConoHa/status/544336718929739776">2014, 12月 15</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 高橋名人の16連射というものがあり、そこから膨らませて、
 スマホのゲームで連打系のゲーム作ってみたらおもしろいかなーというのがもともとの発想です。
