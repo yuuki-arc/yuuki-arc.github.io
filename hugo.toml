@@ -51,13 +51,14 @@ capitalizeListTitles = false
 [markup.highlight]
   style = 'github'
 
+# 旧サイトと同じナビ（Apps はアプリの紹介ページへ直接リンクする）
 [[menus.main]]
-  name = 'Blog'
+  name = 'Home'
   pageRef = '/'
   weight = 10
 [[menus.main]]
   name = 'Apps'
-  pageRef = '/apps'
+  pageRef = '/apps/mikumo-burst'
   weight = 20
 
 # 旧サイトは画像を /img/ と、/blog/images/・/apps/images/ の両方で公開していた。

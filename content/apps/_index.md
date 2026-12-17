@@ -13,9 +13,9 @@ title: "アプリ情報"
 <br>
 <p style="font-size:smaller">
 ※キャラクター使用について<br>
-「[美雲このは](https://www.conoha.jp/blog/conoha#conoha5)」
-「[美雲あんず](http://cloud.gmo.jp/anzu/#section07)」
+「<a href="https://www.conoha.jp/blog/conoha#conoha5">美雲このは</a>」
+「<a href="http://cloud.gmo.jp/anzu/#section07">美雲あんず</a>」
 のキャラクター使用のガイドラインを遵守して使用しています。<br>
 また、これらのキャラクター画像の再使用を禁じます。<br>
-(c)GMO Internet, Inc.
+©GMO Internet, Inc.
 </p>

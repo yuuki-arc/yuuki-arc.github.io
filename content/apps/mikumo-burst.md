@@ -119,7 +119,7 @@ labels: ["ゲーム", "スマホアプリ", "美雲このは", "美雲あんず"
 「[美雲あんず](http://cloud.gmo.jp/anzu/#section07)」
 のキャラクター使用のガイドラインを遵守して使用しています。
 また、これらのキャラクター画像の再使用を禁じます。
-(c)GMO Internet, Inc.
+©GMO Internet, Inc.
 
 ## クレジット
 
@@ -131,13 +131,13 @@ labels: ["ゲーム", "スマホアプリ", "美雲このは", "美雲あんず"
 * NERAD（by メガネ）： http://oden.zashiki.com/
 * びたちー素材館（by ちぃ）： http://www.vita-chi.net/sozai1.htm
 * グーテンベルグの娘（by 星乃だーつ）： http://darts.kirara.st/m/
-* aquamary images（by (c)aquamary images）： http://www.aquamary.com/
+* aquamary images（by ©aquamary images）： http://www.aquamary.com/
 * Game-icons.net（by game-icons.net）： http://game-icons.net/
 * GameDev Market： https://www.gamedevmarket.net/
 * フリー素材「取り放題.com」： http://toriho-dai.com/
 
 ### サウンド・SE・CV
-* 音楽素材/魔王魂（by (c)JokerSounds）： http://maoudamashii.jokersounds.com/
+* 音楽素材/魔王魂（by ©JokerSounds）： http://maoudamashii.jokersounds.com/
 * 音声素材屋マテリュボックス（by 柳あすみ）： http://material.stksa.net/
 
 ### フォント

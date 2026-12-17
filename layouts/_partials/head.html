@@ -1,5 +1,10 @@
-{{ $title := site.Title }}
-{{ if not .IsHome }}{{ $title = printf "%s - %s" .Title site.Title }}{{ else }}{{ $title = printf "Blog - %s" site.Title }}{{ end }}
+{{/* タイトルの形式は旧サイトと同じ「ページ名 - yuukiar.co」 */}}
+{{ $name := .Title }}
+{{ if .IsHome }}{{ $name = "Blog" }}
+{{ else if or (eq .Kind "term") .Params.period }}{{ $name = printf "%sの記事" .Title }}
+{{ else if eq .Kind "404" }}{{ $name = "404 Not Found" }}
+{{ end }}
+{{ $title := printf "%s - %s" $name site.Title }}
 {{ $description := site.Params.description }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -3,7 +3,7 @@
   <h1 class="post-title">{{ .Title }}</h1>
   {{ partial "post-meta.html" . }}
   {{ partial "share.html" . }}
-  <div class="content">{{ .Content }}</div>
+  <div class="content" data-article-body>{{ .Content }}</div>
   {{ partial "share.html" . }}
   {{ if eq .Section "blog" }}
   {{ with site.RegularPages.Related . | first 3 }}
