@@ -70,30 +70,23 @@ hugo --minify
 
 `public/` に出力されます。
 
-## ビルド確認（CI）
+## ビルド確認とデプロイ（GitHub Actions）
 
-PR を出したときと develop に push したとき、GitHub Actions（`.github/workflows/build.yml`）が次を行います。デプロイはしません。
+`.github/workflows/build.yml` が次を行います。
 
-- Hugo でビルドする。警告が 1 件でもあれば失敗にする
-- 旧サイト（master ブランチの HTML）と比較する（`scripts/compare-with-old-site.py`）
-- ビルド結果を Actions の実行結果に保存する（7 日間。画面の Artifacts から `site` をダウンロードできる）
+- PR を出したとき: Hugo でビルドする。警告が 1 件でもあれば失敗にする。デプロイはしない
+- develop にマージ（push）したとき: ビルドして GitHub Pages に公開する。反映まで数分（Pages は最大 10 分キャッシュする）
+- 手動で公開し直すとき: Actions タブで「ビルドとデプロイ」を選び、「Run workflow」で `develop` を指定する
 
-手元で比較する場合:
+どの実行でも、ビルド結果を Actions の実行結果に 7 日間保存します（画面の Artifacts から `site` をダウンロードできる）。
 
-```
-git worktree add /tmp/old-site master
-hugo --minify
-python3 scripts/compare-with-old-site.py /tmp/old-site public
-```
+使うアクションの更新は Dependabot（`.github/dependabot.yml`）が週に 1 回、develop 向けの PR で知らせます。ビルドが通ればマージして構いません。
 
-比較スクリプトは、旧サイトにあったページ、画像、見出しの ID、記事の本文が新サイトでも同じかを確かめ、想定外の差分があれば失敗します。意図した差分はスクリプト内の `KNOWN_POST_DIFFS` に理由とともに書いてあります。サイトの切り替えが済んだら削除します。
+Hugo を上げるときは、ワークフローの `HUGO_VERSION` と `HUGO_SHA256` を変えます（手順はファイル内のコメント）。
 
-## デプロイ
+## 運用
 
-今は手動実行だけです（push での自動デプロイは、Pages の公開元を GitHub Actions に切り替えたあとに有効にします）。
-
-1. GitHub の Actions タブで「ビルドとデプロイ」を選ぶ
-2. 「Run workflow」でブランチに `develop` を指定して実行する（ほかのブランチではビルドだけで、公開されない）
-3. ビルド、旧サイトとの比較が通ると GitHub Pages に公開される
-
-使うアクションの更新は Dependabot（`.github/dependabot.yml`）が週に 1 回 PR で知らせます。
+- 記事を書く: develop からブランチを作り、記事を足して develop 向けに PR を出す。ビルドが通ったらマージすると公開される
+- 公開の設定: Settings → Pages の Source は「GitHub Actions」。Custom domain は `yuukiar.co`、Enforce HTTPS はオン
+- 公開がおかしくなったとき: 直前の PR を Revert して develop にマージすると、ひとつ前の状態で公開し直される
+- 旧サイト（Middleman のビルド結果）は master ブランチに残っている。Settings → Pages の Source を「Deploy from a branch」、`master`、`/ (root)` にすると旧サイトに戻る

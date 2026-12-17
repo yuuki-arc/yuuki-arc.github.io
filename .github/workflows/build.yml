@@ -1,8 +1,7 @@
 # ビルド確認とデプロイ
-# - PR と develop への push: Hugo でビルドし、旧サイトと比較する。デプロイはしない
-# - 手動実行（Actions タブの「Run workflow」）: 上に加えて GitHub Pages にデプロイする。
-#   デプロイするのは develop を指定したときだけ。ほかのブランチを指定してもビルドだけで終わる
-# push での自動デプロイは、Pages の公開元を切り替えたあとに有効にする（移行計画 PR-4）
+# - PR: Hugo でビルドするだけ。デプロイはしない
+# - develop への push と手動実行（Actions タブの「Run workflow」で develop を指定）:
+#   ビルドして GitHub Pages にデプロイする。ほかのブランチを指定した手動実行はビルドだけで終わる
 name: ビルドとデプロイ
 
 on:
@@ -47,15 +46,6 @@ jobs:
       - name: ビルド（警告があれば失敗にする）
         run: hugo --minify --panicOnWarning
 
-      - name: 旧サイト（master ブランチ）を取得
-        run: |
-          git fetch --depth=1 origin master
-          mkdir "$RUNNER_TEMP/old-site"
-          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/old-site"
-
-      - name: 旧サイトと比較
-        run: python3 scripts/compare-with-old-site.py "$RUNNER_TEMP/old-site" public
-
       - name: ビルド結果を保存（Actions の実行結果からダウンロードできる）
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -65,14 +55,14 @@ jobs:
           retention-days: 7
 
       - name: デプロイ用にビルド結果を保存
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public/
 
   deploy:
-    # 手動実行で develop を指定したときだけ動く
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+    # develop への push と、手動実行で develop を指定したときだけ動く
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
