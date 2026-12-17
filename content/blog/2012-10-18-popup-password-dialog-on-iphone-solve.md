@@ -5,7 +5,7 @@ slug: "popup-password-dialog-on-iphone-solve"
 tags: ["iPhone", "Apple", "LINE"]
 ---
 
-[先日のエントリー](/blog/2012/10/18/popup-password-dialog-on-iphone/)ではLINEアプリの対応待ちと書きましたが、先日のLINEのアップデートにより解決できるようになったようです。  
+[先日のエントリー](/blog/2012/10/06/popup-password-dialog-on-iphone/)ではLINEアプリの対応待ちと書きましたが、先日のLINEのアップデートにより解決できるようになったようです。  
 詳しい解決方法はLINEの公式ブログに書いてあります。
 
 [【iPhone】LINE起動時にApple IDの入力を繰り返し求める状態の修正手順](http://lineblog.naver.jp/archives/18833052.html) - LINE公式ブログ
