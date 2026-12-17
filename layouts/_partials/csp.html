@@ -1,0 +1,44 @@
+{{- /*
+  Content-Security-Policy（ページが読み込んでよいものの許可リスト）。計画 PR-2b。
+  - 全ページ共通: 自サイトと GA4。apps ページの YouTube。サイドバーの検索欄の送信先（Google）
+  - 記事の先頭の設定欄に embeds: [x] / [facebook] がある記事だけ、X と Facebook の埋め込みを追加で許可する
+  - GitHub Pages では HTTP ヘッダーを付けられないため meta タグで指定する（frame-ancestors などは使えない）
+*/ -}}
+{{- $ga := cond (ne site.Params.ga4MeasurementID "") true false -}}
+{{- $script := slice "'self'" -}}
+{{- $img := slice "'self'" "data:" -}}
+{{- $connect := slice "'self'" -}}
+{{- $frame := slice "https://www.youtube.com" "https://www.youtube-nocookie.com" -}}
+{{- $style := slice "'self'" "'unsafe-inline'" -}}
+{{- if $ga -}}
+  {{- $script = $script | append "https://www.googletagmanager.com" -}}
+  {{- $img = $img | append "https://www.googletagmanager.com" "https://*.google-analytics.com" -}}
+  {{- $connect = $connect | append "https://www.googletagmanager.com" "https://*.google-analytics.com" "https://*.google.com" -}}
+{{- end -}}
+{{- $embeds := .Params.embeds | default slice -}}
+{{- if in $embeds "x" -}}
+  {{- $script = $script | append "https://platform.twitter.com" "https://syndication.twitter.com" -}}
+  {{- $frame = $frame | append "https://platform.twitter.com" "https://syndication.twitter.com" -}}
+  {{- $img = $img | append "https://syndication.twitter.com" "https://pbs.twimg.com" "https://abs.twimg.com" -}}
+  {{- $style = $style | append "https://platform.twitter.com" -}}
+{{- end -}}
+{{- if in $embeds "facebook" -}}
+  {{- $script = $script | append "https://connect.facebook.net" -}}
+  {{- $frame = $frame | append "https://www.facebook.com" "https://web.facebook.com" -}}
+  {{- $img = $img | append "https://*.facebook.com" "https://*.fbcdn.net" -}}
+  {{- $connect = $connect | append "https://*.facebook.com" -}}
+{{- end -}}
+{{- $policy := slice
+  "default-src 'self'"
+  (printf "script-src %s" (delimit $script " "))
+  (printf "style-src %s" (delimit $style " "))
+  (printf "img-src %s" (delimit $img " "))
+  "font-src 'self'"
+  (printf "connect-src %s" (delimit $connect " "))
+  (printf "frame-src %s" (delimit $frame " "))
+  "form-action 'self' https://www.google.com"
+  "base-uri 'self'"
+  "object-src 'none'"
+  "upgrade-insecure-requests"
+-}}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $policy "; " }}">

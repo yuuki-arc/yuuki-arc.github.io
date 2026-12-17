@@ -3,6 +3,7 @@ title: "「みくもバースト！」アプリ制作のこと"
 date: 2014-12-19T08:30:00+09:00
 slug: "apps-release-mikumo-burst"
 tags: ["Apps", "Games", "Cocos2d-x"]
+embeds: ["x"]  # この記事だけ X の埋め込みを CSP で許可する
 ---
 
 
