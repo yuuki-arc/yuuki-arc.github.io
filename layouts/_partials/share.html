@@ -1,0 +1,7 @@
+{{ $url := .Permalink }}
+{{ $text := printf "%s - %s" .Title site.Title }}
+<div class="share">
+  <a href="https://twitter.com/intent/tweet?{{ querify "url" $url "text" $text | safeURL }}" target="_blank" rel="noopener">X</a>
+  <a href="https://www.facebook.com/sharer.php?{{ querify "u" $url | safeURL }}" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://b.hatena.ne.jp/add?{{ querify "mode" "confirm" "url" $url "title" $text | safeURL }}" target="_blank" rel="noopener">はてブ</a>
+</div>

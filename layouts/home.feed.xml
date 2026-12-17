@@ -1,0 +1,20 @@
+{{ printf `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML }}
+{{ $posts := where site.RegularPages "Section" "blog" }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.Title }}</title>
+  <id>{{ "blog" | absURL }}</id>
+  <link href="{{ site.BaseURL }}"/>
+  <link href="{{ "feed.xml" | absURL }}" rel="self"/>
+  {{ with index $posts 0 }}<updated>{{ .Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</updated>{{ end }}
+  {{ range first 11 $posts }}
+  <entry>
+    <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+    <link rel="alternate" href="{{ .Permalink }}"/>
+    <id>{{ .Permalink }}</id>
+    <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</published>
+    <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</updated>
+    <author><name>{{ site.Params.author }}</name></author>
+    <content type="html">{{ .Content | transform.XMLEscape | safeHTML }}</content>
+  </entry>
+  {{ end }}
+</feed>

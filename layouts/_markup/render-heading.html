@@ -1,0 +1,2 @@
+{{- /* 旧サイト（Redcarpet）と同じ見出し ID を出力し、既存のページ内リンクを維持する */ -}}
+<h{{ .Level }} id="{{ .PlainText | lower | replaceRE `\s` "-" }}">{{ .Text }}</h{{ .Level }}>

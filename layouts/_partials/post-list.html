@@ -1,0 +1,15 @@
+{{ range .Pages }}
+<article class="post">
+  <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ partial "post-meta.html" . }}
+  <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 120 }}</p>
+  <a class="read-more" href="{{ .RelPermalink }}">Read More ›</a>
+</article>
+{{ end }}
+{{ if gt .TotalPages 1 }}
+<nav class="pagination">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}">‹ 新しい記事</a>{{ else }}<span></span>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ if .HasNext }}<a href="{{ .Next.URL }}">古い記事 ›</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{ end }}

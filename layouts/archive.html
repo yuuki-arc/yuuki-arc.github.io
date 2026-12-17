@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="page-header">{{ .Title }}の記事</h1>
+{{ $period := .Params.period }}
+{{ $pages := slice }}
+{{ range where site.RegularPages "Section" "blog" }}
+  {{ if hasPrefix (.Date.Format "2006-01-02") $period }}{{ $pages = $pages | append . }}{{ end }}
+{{ end }}
+{{ partial "post-list.html" (.Paginate $pages 10) }}
+{{ end }}
