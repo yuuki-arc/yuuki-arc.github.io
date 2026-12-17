@@ -1,7 +1,19 @@
 {{ range .Pages }}
+{{ $post := . }}
 <article class="post post-summary">
   <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   {{ partial "post-meta.html" . }}
+  {{- /* 旧サイトと同じく、本文の冒頭 120 字以内に画像があれば一覧にも表示する */}}
+  {{ $content := .Content }}
+  {{ with findRE `<img[^>]*>` $content 1 }}
+    {{ $tag := index . 0 }}
+    {{ $before := index (split $content $tag) 0 }}
+    {{ if le ($before | plainify | htmlUnescape | countrunes) 120 }}
+      {{ $src := index (index (findRESubmatch `src="([^"]+)"` $tag 1) 0) 1 }}
+      {{ $alt := "" }}{{ with findRESubmatch `alt="([^"]*)"` $tag 1 }}{{ $alt = index (index . 0) 1 }}{{ end }}
+  <a class="summary-image" href="{{ $post.RelPermalink }}" tabindex="-1"><img src="{{ $src }}" alt="{{ $alt | htmlUnescape }}" loading="lazy"></a>
+    {{ end }}
+  {{ end }}
   <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 120 }}</p>
   <a class="btn read-more" href="{{ .RelPermalink }}">Read More{{ partial "icon.html" "angle-right" }}</a>
 </article>
