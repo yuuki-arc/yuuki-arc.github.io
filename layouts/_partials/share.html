@@ -1,7 +1,8 @@
+{{- /* 共有ボタン（X、Facebook、はてブ）。外部のスクリプトは読み込まず、各サービスの共有ページへのリンクにする */ -}}
 {{ $url := .Permalink }}
 {{ $text := printf "%s - %s" .Title site.Title }}
 <div class="share">
-  <a href="https://twitter.com/intent/tweet?{{ querify "url" $url "text" $text | safeURL }}" target="_blank" rel="noopener">X</a>
-  <a href="https://www.facebook.com/sharer.php?{{ querify "u" $url | safeURL }}" target="_blank" rel="noopener">Facebook</a>
-  <a href="https://b.hatena.ne.jp/add?{{ querify "mode" "confirm" "url" $url "title" $text | safeURL }}" target="_blank" rel="noopener">はてブ</a>
+  <a class="share-x" href="https://x.com/intent/post?{{ querify "url" $url "text" $text | safeURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "x-twitter" }}<span>ポスト</span></a>
+  <a class="share-facebook" href="https://www.facebook.com/sharer/sharer.php?{{ querify "u" $url | safeURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "facebook-f" }}<span>facebook</span></a>
+  <a class="share-hatena" href="https://b.hatena.ne.jp/add?{{ querify "mode" "confirm" "url" $url "title" $text | safeURL }}" target="_blank" rel="noopener"><b class="hatena-mark" aria-hidden="true">B!</b><span>はてブ</span></a>
 </div>

@@ -40,6 +40,7 @@ NEW_ONLY_ALLOWED = [
     re.compile(r"^(.+/)?page/1/index\.html$"),         # 1 ページ目への転送ページ
     re.compile(r"^css/main\.min\.[0-9a-f]+\.css$"),    # 新しい CSS
     re.compile(r"^fonts/[^/]+\.woff2$"),               # 自サイトに置く書体（PR-2a）
+    re.compile(r"^fonts/OFL-[a-z-]+\.txt$"),          # 書体のライセンス（PR-2a）
     re.compile(r"^privacy/index\.html$"),              # アクセス解析の説明ページ（PR-2b）
     re.compile(r"^js/[^/]+\.js$"),                     # GA4 の初期化コード（PR-2b）
 ]

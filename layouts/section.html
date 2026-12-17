@@ -1,11 +1,12 @@
+{{ define "band" }}{{ if eq .Section "blog" }}全記事{{ else }}Apps{{ end }}{{ end }}
 {{ define "main" }}
 {{ if eq .Section "blog" }}
-<h1 class="page-header">{{ .Title }}</h1>
 {{ partial "post-list.html" (.Paginate .RegularPages 10) }}
 {{ else }}
-<article class="post">
+<article class="post post-full">
   <h1 class="post-title">{{ .Title }}</h1>
   <div class="content">{{ .Content }}</div>
+  {{ partial "share.html" . }}
 </article>
 {{ end }}
 {{ end }}

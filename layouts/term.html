@@ -1,4 +1,4 @@
+{{ define "band" }}{{ .Title }}の記事{{ end }}
 {{ define "main" }}
-<h1 class="page-header">{{ .Title }}の記事</h1>
 {{ partial "post-list.html" (.Paginate .Pages 10) }}
 {{ end }}

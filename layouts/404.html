@@ -1,9 +1,13 @@
 {{ define "main" }}
 <div class="not-found">
-  <img src="/img/monster.png" alt="" width="120">
-  <h1>404</h1>
-  <p>お探しのページは見つかりませんでした。</p>
-  <p><a href="/">トップページへ戻る</a></p>
+  <div class="container not-found-inner">
+    <img class="not-found-image" src="/img/monster.png" alt="" width="130">
+    <div>
+      <h1>ページが見つかりません</h1>
+      <p>お探しのページは移動したか、削除された可能性があります。</p>
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <p><a class="btn" href="/">トップページへ{{ partial "icon.html" "angle-right" }}</a></p>
+    </div>
+  </div>
 </div>
 {{ end }}
-{{ define "sidebar" }}{{ end }}

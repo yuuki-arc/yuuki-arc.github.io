@@ -1,34 +1,57 @@
+{{ $posts := where site.RegularPages "Section" "blog" }}
 <aside class="sidebar">
-  <section>
-    <h4>このブログについて</h4>
-    <p class="profile"><img src="/img/about.jpg" alt="" width="48" height="48"> {{ site.Params.author }}</p>
+  <section class="well">
+    <h2>このブログについて</h2>
+    <p class="profile"><img class="profile-image" src="/img/about.jpg" alt="" width="60" height="60"> {{ site.Params.author }}</p>
     <p>{{ site.Params.description }}</p>
-    <p class="links">
-      <a href="{{ site.Params.twitterURL }}" rel="me">X (Twitter)</a>
-      <a href="{{ site.Params.githubURL }}" rel="me">GitHub</a>
-      <a href="/feed.xml">Feed</a>
-    </p>
+    <ul class="social-networks">
+      <li><a class="social-x" href="{{ site.Params.twitterURL }}" rel="me" aria-label="X（Twitter）">{{ partial "icon.html" "x-twitter" }}</a></li>
+      <li><a class="social-github" href="{{ site.Params.githubURL }}" rel="me" aria-label="GitHub">{{ partial "icon.html" "github" }}</a></li>
+    </ul>
   </section>
-  <section>
-    <h4>最近の記事</h4>
-    <ul>
-      {{ range first 5 (where site.RegularPages "Section" "blog") }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+
+  <section class="well">
+    <h2>ブログ内検索</h2>
+    {{- /* Google の「yuukiar.co 内を検索」に送るだけのフォーム。結果は Google のページに表示される（スクリプトなし） */}}
+    <form class="search" action="https://www.google.com/search" method="get" role="search" target="_blank">
+      <input type="hidden" name="as_sitesearch" value="yuukiar.co">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内を検索" required>
+      <button type="submit" aria-label="検索">{{ partial "icon.html" "magnifying-glass" }}</button>
+    </form>
+  </section>
+
+  <section class="well">
+    <h2>最新記事</h2>
+    <ul class="recent">
+      {{ range first 5 $posts }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "caret-right" }}<span class="recent-date">{{ .Date.Format "2006-01-02" }}</span><span class="recent-title">{{ .Title }}</span></a></li>
       {{ end }}
     </ul>
   </section>
-  <section>
-    <h4>アーカイブ</h4>
-    <ul class="inline">
-      {{ range (where site.RegularPages "Section" "blog").GroupByDate "2006" }}
-      <li><a href="/blog/{{ .Key }}/">{{ .Key }}年 ({{ len .Pages }})</a></li>
+
+  <section class="well">
+    <h2>月別アーカイブ</h2>
+    <ul class="archives">
+      {{ range $posts.GroupByDate "2006" }}
+      {{ $year := .Key }}
+      <li><a href="/blog/{{ $year }}/">{{ $year }}年</a> ({{ len .Pages }})
+        <ul>
+          {{ range .Pages.GroupByDate "01" }}
+          <li><a href="/blog/{{ $year }}/{{ .Key }}/">{{ $year }}年{{ int (strings.TrimLeft "0" .Key) }}月</a> ({{ len .Pages }})</li>
+          {{ end }}
+        </ul>
+      </li>
       {{ end }}
     </ul>
   </section>
-  <section>
-    <h4>タグ</h4>
+
+  <section class="well">
+    <h2>タグ</h2>
+    {{- /* 旧サイトと同じく、古い記事で初めて使われた順に並べる */}}
+    {{ $order := slice }}{{ $seen := slice }}
+    {{ range $posts.ByDate }}{{ range .GetTerms "tags" }}{{ if not (in $seen .RelPermalink) }}{{ $seen = $seen | append .RelPermalink }}{{ $order = $order | append . }}{{ end }}{{ end }}{{ end }}
     <p class="tags">
-      {{ range site.Taxonomies.tags.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}
+      {{ range $order }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }} ({{ len .Pages }})</a>{{ end }}
     </p>
   </section>
 </aside>

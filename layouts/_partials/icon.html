@@ -1,0 +1,6 @@
+{{- /* assets/icons/<名前>.svg をページに埋め込む（Font Awesome Free、CC BY 4.0。クレジットのコメントは残す） */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+{{- replace .Content "<svg " `<svg class="icon" aria-hidden="true" focusable="false" ` | safeHTML -}}
+{{- else -}}
+{{- errorf "icon not found: %s" . -}}
+{{- end -}}
