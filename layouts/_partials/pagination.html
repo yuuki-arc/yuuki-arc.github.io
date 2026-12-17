@@ -1,0 +1,13 @@
+{{- /* 番号つきのページ送り。旧サイトと同じく、前後の矢印と、現在のページの前後 2 ページを表示する */ -}}
+{{ if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="ページ送り">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}" aria-label="前のページ">{{ partial "icon.html" "angle-left" }}</a>{{ end }}
+  {{ $current := .PageNumber }}
+  {{ range .Pagers }}
+    {{ if and (ge .PageNumber (sub $current 2)) (le .PageNumber (add $current 2)) }}
+      {{ if eq .PageNumber $current }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if .HasNext }}<a href="{{ .Next.URL }}" aria-label="次のページ">{{ partial "icon.html" "angle-right" }}</a>{{ end }}
+</nav>
+{{ end }}

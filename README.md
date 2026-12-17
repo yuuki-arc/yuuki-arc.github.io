@@ -43,6 +43,17 @@ tags: ["Mac", "Hugo"]
 | `assets/css/main.css` | スタイルシート |
 | `static/` | 画像、CNAME などそのまま公開されるファイル |
 
+## デザイン
+
+旧サイト（2014〜2015 年）の構成、配色、書体を踏襲しています。CSS フレームワークと JavaScript は使っていません。
+
+| パス | 内容 |
+| --- | --- |
+| `assets/css/main.css` | スタイルシート（配色は先頭の `:root` にまとめてある）。動きは CSS だけで付けている |
+| `static/fonts/` | 書体（Open Sans、Nunito。SIL Open Font License 1.1、ライセンス文も同じ場所） |
+| `assets/icons/` | アイコン（Font Awesome Free の SVG、CC BY 4.0。フッターにクレジットを表示） |
+| `layouts/_markup/render-link.html` | 記事内の外部サイトへのリンクを新しいタブで開く |
+
 ## ビルド
 
 ```

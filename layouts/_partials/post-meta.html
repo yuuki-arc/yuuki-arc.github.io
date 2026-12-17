@@ -1,9 +1,9 @@
 <p class="post-meta">
-  <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <span class="post-date">{{ partial "icon.html" "calendar" }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time></span>
   {{ with .GetTerms "tags" }}
-  <span class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</span>
+  <span class="tags">{{ partial "icon.html" "tags" }}{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</span>
   {{ end }}
   {{ with .Params.labels }}
-  <span class="tags">{{ range . }}<span>{{ . }}</span>{{ end }}</span>
+  <span class="tags">{{ partial "icon.html" "tags" }}{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</span>
   {{ end }}
 </p>

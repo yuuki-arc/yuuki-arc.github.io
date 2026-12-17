@@ -3,25 +3,49 @@
 <head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   {{ partial "head.html" . }}
 </head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="/">{{ site.Title }}</a>
-      <nav>
+{{- $section := cond (eq .Section "apps") "Apps" "Blog" }}
+<body id="top">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="navbar-brand" href="/">{{ site.Title }}</a>
+      {{- /* スマホでは開閉メニュー。JavaScript を使わず、チェックボックスの状態で開閉する */}}
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="メニューを開く">
+      <label for="nav-toggle" class="nav-toggle-button" aria-hidden="true">{{ partial "icon.html" "bars" }}</label>
+      <nav class="navbar-nav" aria-label="メインメニュー">
         {{ range site.Menus.main }}
-        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a>
+        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
     </div>
   </header>
-  <div class="container layout">
-    <main>
-      {{ block "main" . }}{{ end }}
-    </main>
-    {{ block "sidebar" . }}{{ partial "sidebar.html" . }}{{ end }}
+
+  {{ if ne .Kind "404" }}
+  <div class="section-header">
+    <div class="container">
+      <p class="section-title">{{ block "band" . }}{{ cond (eq .Section "apps") "Apps" "Blog" }}{{ end }}</p>
+    </div>
   </div>
-  <footer class="site-footer">
-    <div class="container">© 2012–{{ now.Year }} {{ site.Params.author }}</div>
+
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">{{ $section }}</li>
+    </ol>
+    <div class="layout">
+      <main>
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ block "sidebar" . }}{{ partial "sidebar.html" . }}{{ end }}
+    </div>
+  </div>
+  {{ else }}
+  {{ block "main" . }}{{ end }}
+  {{ end }}
+
+  <footer class="footer">
+    <div class="container footer-inner"><span>© 2012–{{ now.Year }} {{ site.Params.author }}</span><span class="credit">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span></div>
   </footer>
+
+  <a class="back-to-top" href="#top" aria-label="ページの先頭へ">{{ partial "icon.html" "chevron-up" }}</a>
 </body>
 </html>

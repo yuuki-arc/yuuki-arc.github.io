@@ -1,0 +1,7 @@
+{{- /* 記事内のリンク。外部サイトへのリンクは新しいタブで開く（旧サイトは JavaScript で実現していた。計画 Q11） */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and $u.IsAbs (ne $u.Host "yuukiar.co") (ne $u.Host "www.yuukiar.co") -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* 改行を出さない */ -}}
