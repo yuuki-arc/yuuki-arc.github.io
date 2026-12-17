@@ -1,18 +1,24 @@
-# ビルド確認: PR ごとに Hugo でビルドし、旧サイトとの比較を行う。デプロイはしない（移行計画 PR-1）。
-name: ビルド確認
+# ビルド確認とデプロイ
+# - PR と develop への push: Hugo でビルドし、旧サイトと比較する。デプロイはしない
+# - 手動実行（Actions タブの「Run workflow」）: 上に加えて GitHub Pages にデプロイする。
+#   デプロイするのは develop を指定したときだけ。ほかのブランチを指定してもビルドだけで終わる
+# push での自動デプロイは、Pages の公開元を切り替えたあとに有効にする（移行計画 PR-4）
+name: ビルドとデプロイ
 
 on:
   pull_request:
   push:
     branches: [develop]
+  workflow_dispatch:
 
-# 読み取りだけ
+# 既定は読み取りだけ。デプロイのジョブにだけ Pages への書き込みを足す
 permissions:
   contents: read
 
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  # PR は新しい push が来たら古い実行を止める。develop の実行（デプロイを含む）は止めない
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -57,3 +63,29 @@ jobs:
           name: site
           path: public/
           retention-days: 7
+
+      - name: デプロイ用にビルド結果を保存
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public/
+
+  deploy:
+    # 手動実行で develop を指定したときだけ動く
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: GitHub Pages にデプロイ
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -72,7 +72,7 @@ hugo --minify
 
 ## ビルド確認（CI）
 
-PR を出すと、GitHub Actions（`.github/workflows/build.yml`）が次を行います。デプロイはしません。
+PR を出したときと develop に push したとき、GitHub Actions（`.github/workflows/build.yml`）が次を行います。デプロイはしません。
 
 - Hugo でビルドする。警告が 1 件でもあれば失敗にする
 - 旧サイト（master ブランチの HTML）と比較する（`scripts/compare-with-old-site.py`）
@@ -87,3 +87,13 @@ python3 scripts/compare-with-old-site.py /tmp/old-site public
 ```
 
 比較スクリプトは、旧サイトにあったページ、画像、見出しの ID、記事の本文が新サイトでも同じかを確かめ、想定外の差分があれば失敗します。意図した差分はスクリプト内の `KNOWN_POST_DIFFS` に理由とともに書いてあります。サイトの切り替えが済んだら削除します。
+
+## デプロイ
+
+今は手動実行だけです（push での自動デプロイは、Pages の公開元を GitHub Actions に切り替えたあとに有効にします）。
+
+1. GitHub の Actions タブで「ビルドとデプロイ」を選ぶ
+2. 「Run workflow」でブランチに `develop` を指定して実行する（ほかのブランチではビルドだけで、公開されない）
+3. ビルド、旧サイトとの比較が通ると GitHub Pages に公開される
+
+使うアクションの更新は Dependabot（`.github/dependabot.yml`）が週に 1 回 PR で知らせます。
