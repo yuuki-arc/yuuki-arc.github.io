@@ -21,7 +21,12 @@
   {{ if ne .Kind "404" }}
   <div class="section-header">
     <div class="container">
+      {{- /* 記事、apps、404 はページ側に h1 があるので帯は p。それ以外の一覧ページは帯を h1 にする（旧サイトと同じ） */}}
+      {{- if or .IsPage (eq .Kind "404") (and (eq .Kind "section") (ne .Section "blog")) }}
       <p class="section-title">{{ block "band" . }}{{ partial "section-name.html" . }}{{ end }}</p>
+      {{- else }}
+      <h1 class="section-title">{{ template "band" . }}</h1>
+      {{- end }}
     </div>
   </div>
 
@@ -42,7 +47,7 @@
   {{ end }}
 
   <footer class="footer">
-    <div class="container footer-inner"><span>© 2012–{{ now.Year }} {{ site.Params.author }}{{ with site.Params.ga4MeasurementID }} ・ <a href="/privacy/">アクセス解析について</a>{{ end }}</span><span class="credit">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span></div>
+    <div class="container footer-inner"><span>© 2012–{{ now.Year }} {{ site.Params.author }} ・ <a href="/privacy/">About this site</a></span></div>
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="ページの先頭へ">{{ partial "icon.html" "chevron-up" }}</a>
