@@ -21,7 +21,7 @@ Xcode をダウンロードしてもデフォルトではCommand Line Toolsは�
 インストールしたら -v オプションで確認。
 
 ```console
-$ ruby -e &quot;$(curl -fsSkL raw.github.com/mxcl/homebrew/go)&quot;
+$ ruby -e "$(curl -fsSkL raw.github.com/mxcl/homebrew/go)"
 $ brew -v
 Homebrew 0.9.3
 ```
@@ -33,7 +33,7 @@ homebrewを使ってインストールします。
 ```console
 $ brew install rbenv
 $ brew install ruby-build
-$ echo &#39;eval &quot;$(rbenv init -)&quot;&#39; &gt;&gt; ~/.bash_profile
+$ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
 $ . ~/.bash_profile
 $ rbenv
 ```
