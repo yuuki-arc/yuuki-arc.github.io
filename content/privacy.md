@@ -1,6 +1,7 @@
 ---
 title: "About this site"
 url: "/privacy/"
+share: false  # 共有ボタンを出さない
 ---
 
 ## アクセス解析について

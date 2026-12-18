@@ -2,9 +2,9 @@
 <article class="post post-full">
   <h1 class="post-title">{{ .Title }}</h1>
   {{ if not .Date.IsZero }}{{ partial "post-meta.html" . }}{{ end }}{{/* 日付のないページ（About this site）では日付とタグを出さない */}}
-  {{ partial "share.html" . }}
+  {{ if ne .Params.share false }}{{ partial "share.html" . }}{{ end }}
   <div class="content" data-article-body>{{ .Content }}</div>
-  {{ partial "share.html" . }}
+  {{ if ne .Params.share false }}{{ partial "share.html" . }}{{ end }}
   {{ if eq .Section "blog" }}
   {{ with site.RegularPages.Related . | first 3 }}
   <section class="well related">
