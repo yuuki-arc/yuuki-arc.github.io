@@ -1,0 +1,39 @@
+{{- /*
+  記事ページの本文に、技術ブログ向けの部品を足す（計画 04）。受け取るもの: 本文の HTML。返すもの: 足した後の HTML。
+  Markdown の出力（render hook）は変えず、記事ページに表示するときだけここで足す。
+  そのため一覧の要約文とサムネイル、RSS の本文は今までと同じになる。
+*/ -}}
+{{- $c := . -}}
+
+{{- /* 1. 見出しへのリンク（h2〜h4）。文字は持たせず「#」は CSS で出す */ -}}
+{{- $c = replaceRE `<h([234]) id="([^"]*)">` `<h$1 id="$2"><a class="heading-anchor" href="#$2" aria-label="この見出しへのリンク"></a>` $c -}}
+
+{{- /* 4. コードブロック。言語名を data-lang に入れて CSS で右上に出す */ -}}
+{{- $c = replaceRE `<div class="highlight"><pre([^>]*)><code class="language-([\w+-]+)"` `<div class="highlight" data-lang="$2"><pre$1><code class="language-$2"` $c -}}
+{{- /* 言語名のないブロックも、色付きのブロックと同じく行ごとに区切る（カーソルを載せた行の強調用） */ -}}
+{{- range findRE `(?s)<pre tabindex="0"><code>.*?</code></pre>` $c -}}
+  {{- $inner := strings.TrimSuffix "</code></pre>" (strings.TrimPrefix `<pre tabindex="0"><code>` .) -}}
+  {{- $lines := split (strings.TrimSuffix "\n" $inner) "\n" -}}
+  {{- $out := slice -}}
+  {{- range $lines }}{{ $out = $out | append (printf "<span style=\"display:flex;\"><span>%s\n</span></span>" .) }}{{ end -}}
+  {{- $c = replace $c . (printf `<pre tabindex="0"><code>%s</code></pre>` (delimit $out "")) 1 -}}
+{{- end -}}
+
+{{- /* 3. 外部リンクに矢印用の class（画像を包むリンクは除く） */ -}}
+{{- range findRE `<a href="https?://[^"]*" target="_blank" rel="noopener">(?:<img)?` $c -}}
+  {{- if not (hasSuffix . "<img") -}}
+    {{- $c = replace $c . (replace . "<a href=" `<a class="external" href=` 1) 1 -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 2. 画像を押すと拡大（Markdown の画像も、本文に直接書いた img も）。リンクの中の画像は除く */ -}}
+{{- range $i, $m := findRE `(?:<a [^>]*>\s*)?<img [^>]*>` $c -}}
+  {{- if not (hasPrefix $m "<a ") -}}
+    {{- $src := index (index (findRESubmatch `src="([^"]*)"` $m 1) 0) 1 -}}
+    {{- $alt := "" -}}{{- with findRESubmatch `alt="([^"]*)"` $m 1 -}}{{- $alt = index (index . 0) 1 | htmlUnescape -}}{{- end -}}
+    {{- $class := "" -}}{{- with findRESubmatch `class="([^"]*)"` $m 1 -}}{{- $class = printf " zoom-%s" (index (index . 0) 1) -}}{{- end -}}
+    {{- $z := partial "zoom.html" (dict "img" (replace $m "<img " "<img data-zoom " 1) "id" (printf "zoom-%d" $i) "src" $src "alt" $alt "class" $class) -}}
+    {{- $c = replace $c $m (string $z) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $c -}}

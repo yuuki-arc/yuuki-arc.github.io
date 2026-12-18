@@ -4,7 +4,8 @@
   {{ if not .Date.IsZero }}{{ partial "post-meta.html" . }}{{ end }}{{/* 日付のないページ（About this site）では日付とタグを出さない */}}
   {{ if ne .Params.share false }}{{ partial "share.html" . }}{{ end }}
   {{- /* 一覧のサムネイルと同じ画像に印を付ける（ページ移動の動き用） */}}
-  {{ $content := .Content }}{{ with partial "lead-image.html" . }}{{ $content = replace $content . (replace . "<img " "<img data-vt-image ") 1 }}{{ end }}
+  {{ $content := string .Content }}{{ with partial "lead-image.html" . }}{{ $content = replace $content . (replace . "<img " "<img data-vt-image ") 1 }}{{ end }}
+  {{ $content = partial "enhance-content.html" $content }}{{/* 見出しリンク、画像の拡大、コードブロック、外部リンク（計画 04） */}}
   <div class="content" data-article-body>{{ $content | safeHTML }}</div>
   {{ if ne .Params.share false }}{{ partial "share.html" . }}{{ end }}
   {{ if eq .Section "blog" }}
