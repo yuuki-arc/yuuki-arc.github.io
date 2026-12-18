@@ -20,7 +20,7 @@ Xcode をダウンロードしてもデフォルトではCommand Line Toolsは�
 以下のコマンドでインストールできます。  
 インストールしたら -v オプションで確認。
 
-```
+```console
 $ ruby -e &quot;$(curl -fsSkL raw.github.com/mxcl/homebrew/go)&quot;
 $ brew -v
 Homebrew 0.9.3
@@ -30,7 +30,7 @@ Homebrew 0.9.3
 
 homebrewを使ってインストールします。
 
-```
+```console
 $ brew install rbenv
 $ brew install ruby-build
 $ echo &#39;eval &quot;$(rbenv init -)&quot;&#39; &gt;&gt; ~/.bash_profile
@@ -44,7 +44,7 @@ Mountain Lionの場合、デフォルトでrubyがインストールされてい
 
 まず最新のバージョンを確認します。
 
-```
+```console
 $ rbenv install -l
 Available versions:
 1.8.6-p383
@@ -110,14 +110,14 @@ ree-1.8.7-2012.02
 rbenvコマンドでインストールします。  
 インストールが終わったらrbenv globalでrubyのバージョンを切り替えます。
 
-```
+```console
 $ rbenv install 1.9.3-p327
 $ rbenv global 1.9.3-p327
 ```
 
 rubyのバージョンがきちんと切り替わってるか確認します。
 
-```
+```console
 $ ruby -v
 ruby 1.9.3p327 (2012-11-10 revision 37606) [x86_64-darwin12.2.1]
 ```
@@ -131,7 +131,7 @@ Railsのインストール時間を省略するため、ドキュメントはイ
 rbenv rehashのおまじないをかけて終了です。  
 バージョンを確認して最新になっていればOK。
 
-```
+```console
 $ gem update
 $ gem install rails --no-ri --no-rdoc
 $ rbenv rehash

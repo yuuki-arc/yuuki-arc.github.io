@@ -14,7 +14,7 @@ PHPの複数のバージョンを管理できるツールとして、有名ど�
 
 インストールは簡単で下記のように入力していきます。
 
-```
+```console
 $ curl -L -O https://github.com/phpbrew/phpbrew/raw/master/phpbrew
 $ chmod +x phpbrew
 $ sudo mv phpbrew /usr/bin/phpbrew
@@ -22,14 +22,14 @@ $ sudo mv phpbrew /usr/bin/phpbrew
 
 インストール後、初期設定を行います。
 
-```
+```console
 $ phpbrew init
 ```
 
 .bashrcか.zshrcに以下のコマンドを記載して、シェル起動時にPHPBrewの設定が読み込まれるようにします。
 ※bashもzshも同じ記載内容
 
-```
+```bash
 source ~/.phpbrew/bashrc
 ```
 
@@ -37,7 +37,7 @@ source ~/.phpbrew/bashrc
 これで最低限の設定は完了ですが、Homebrewを使っている場合は下記のコマンドを入力しておくと、
 ライブラリによって `php install` 時にはHomebrewで入れたディレクトリを考慮してくれるようです。
 
-```
+```console
 $ phpbrew lookup-prefix homebrew
 ```
 -->
@@ -47,7 +47,7 @@ $ phpbrew lookup-prefix homebrew
 
 ## phpbrew コマンド一覧（例）
 
-```
+```bash
 phpbrew list
 phpbrew known --update
 phpbrew known --old
@@ -64,7 +64,7 @@ phpbrew switch-off
 
 例えば `phpbrew known` のコマンドを調べたいときは次のようにします。
 
-```
+```console
 $ phpbrew help known
 NAME
 known - List known PHP versions

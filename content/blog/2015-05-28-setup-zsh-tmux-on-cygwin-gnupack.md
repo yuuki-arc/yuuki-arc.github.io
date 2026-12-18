@@ -99,7 +99,7 @@ gnupackのホームディレクトリはデフォルトだとパッケージ内�
 2. `%INST_DIR%\startup_config.ini` をテキストエディタで開く。
 3. 開いたファイルに記述されている下記の2行を `%HOME%` に変更する。
 
-```
+```ini
     HOME      = %HOME%
     :
     Init_Current_Dir     = %HOME%
@@ -119,7 +119,7 @@ gnupackのホームディレクトリはデフォルトだとパッケージ内�
 まず、apt-cygからzshとこの後に使うパッケージをインストールします。
 インストール後、zshのバージョンも確認します。
 
-```
+```console
 $ apt-cyg install zsh curl
 $ zsh --version
 zsh 5.0.7 (i686-pc-cygwin)
@@ -129,7 +129,7 @@ zsh 5.0.7 (i686-pc-cygwin)
 いろいろ聞かれて面倒なのと起動後のプロンプトが非常に見にくいので、
 最低限の設定だけしておいてzshを起動します。
 
-```
+```console
 $ echo 'PROMPT="%F{cyan}[%n@%m %d]%f "' >> ~/.zshrc
 $ zsh
 ```
@@ -142,13 +142,13 @@ $ zsh
 
 上記に書いてあるように、次のコマンドを実行します。
 
-```
+```console
 $ curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | sh
 ```
 
 これで終わりですが、gnupack(Cygwin)の場合、インストールの最後に下記のエラーが出ます。
 
-```
+```text
 sh: 行 37: chsh: コマンドが見つかりません
 ```
 
@@ -160,7 +160,7 @@ oh-my-zshのインストールスクリプトを見るとこの後に実行し�
 
 ここでzshを読み込みなおしてみます。
 
-```
+```console
 $ source ~/.zshrc
 compdef: unknown command or service: git
 ```
@@ -169,7 +169,7 @@ compdef: unknown command or service: git
 これは下記issueを参考に、次のコマンドを打って解決しました。  
 [compdef: unknown command or service: git · Issue #630 · robbyrussell/oh-my-zsh - GitHub](https://github.com/robbyrussell/oh-my-zsh/issues/630#issuecomment-40465577)
 
-```
+```console
 $ compaudit | xargs -I % chmod g-w "%"
 $ compaudit | xargs -I % chown [username] "%"
   ※ [username] の部分は各自のユーザー名に置き換えること。
@@ -186,7 +186,7 @@ gnupackの場合は `%INST_DIR%\startup_config.ini` に設定が書かれてい�
 `SHELL`, `Cmdline_Image`の２箇所の書き換えと、
 `zsh.exe`の１箇所を新しく行追加します。  
 
-```
+```ini
  [Process Variable]
     :
     SHELL     = /usr/bin/zsh
@@ -205,7 +205,7 @@ gnupackの場合は `%INST_DIR%\startup_config.ini` に設定が書かれてい�
 
 tmuxのインストールはapt-cygでインストールするだけで、依存関係にあるパッケージも同時にインストールされます。
 
-```
+```console
 $ apt-cyg install tmux
 ```
 
@@ -218,7 +218,7 @@ $ apt-cyg install tmux
 実行はできるようになったのですが、
 tmuxを起動しようとすると下記のsocketエラーになる方がいると思います。
 
-```
+```console
 $ tmux
 can't create socket: Permission denied
 ```
@@ -231,7 +231,7 @@ can't create socket: Permission denied
 
 をすることで解決しました。
 
-```
+```console
 $ echo 'export TMUX_TMPDIR=/var/run/tmux' >> ~/.zshrc
 $ mkdir /var/run/tmux
 $ source ~/.zshrc
@@ -242,7 +242,7 @@ $ source ~/.zshrc
 以下、動作確認のためのコマンドです。  
 試しにtmuxを複数回ネスト起動して、生成されるディレクトリ・ファイルの情報を表示しました。
 
-```
+```console
 $ tmux
 $ tmux -L default-nest1
 $ tmux -L default-nest2
@@ -270,7 +270,7 @@ $ tree -pug /var/run/tmux/
 まず、tmuxのほうは、`.tmux.conf` というファイルに下記のような行を追加します。
 設定内容の意味に関してはここでは書かないので他のサイトを参考にしてください。
 
-```
+```text
 set-window-option -g mode-mouse on
 set-option -g mouse-utf8 on
 set-option -g mouse-resize-pane on

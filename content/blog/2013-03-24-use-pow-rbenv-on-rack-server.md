@@ -15,7 +15,7 @@ homebrewを使う方法やソースからビルドなどもありますが、依
 
 powをインストールします。
 
-```
+```console
 $ curl get.pow.cx | sh
 ```
 
@@ -29,7 +29,7 @@ $ curl get.pow.cx | sh
 rbenvを読みこませるために次のように設定します。  
 全プロジェクト共通で設定を行う場合は .powconfig に追加します。
 
-```
+```console
 $ echo 'eval "$(rbenv init -)"' >> ~/.powconfig
 ```
 
@@ -38,7 +38,7 @@ $ echo 'eval "$(rbenv init -)"' >> ~/.powconfig
 まず、powで動作させたいアプリケーションへのシンボリックリンクをはります。  
 ここでは、設定したいプロジェクトをprojectとします。
 
-```
+```console
 $ cd ~/.pow
 $ ln -s ~/[プロジェクトのディレクトリ]/project project
 ```
@@ -46,7 +46,7 @@ $ ln -s ~/[プロジェクトのディレクトリ]/project project
 また、プロジェクト毎にpowの設定をしたい場合はprojectフォルダに .powrc を置きます。  
 例えば、仮にproject_bだけrubyのバージョンを2.0.0-preview1にしたいとします。
 
-```
+```console
 $ echo 'rbenv local 2.0.0-preview1' >> ~/.pow/project_b/.powrc
 ```
 
@@ -57,14 +57,14 @@ $ echo 'rbenv local 2.0.0-preview1' >> ~/.pow/project_b/.powrc
 最後にpowを再起動して完了です。  
 restart.txtというのをプロジェクトフォルダのtmpディレクトリに置くと再起動してくれます。
 
-```
+```console
 $ touch ~/.pow/project/tmp/restart.txt
 ```
 
 以上のようにして環境の構築が完了です。  
 あとは次のようなURLを叩けば、アプリケーションにアクセスできるようになります。
 
-```
+```text
 http://[プロジェクト名].dev/
 http://project.dev/
 http://project_b.dev/
@@ -73,7 +73,7 @@ http://project_b.dev/
 また、同一LAN内の他PCやスマートフォンなどから参照する場合は次のURLになります。  
 ※仮にIPアドレスを `192.168.0.10` とします。
 
-```
+```text
 http://[プロジェクト名].[IPアドレス].xip.io/
 http://project.192.168.0.10.xip.io/
 http://project_b.192.168.0.10.xip.io/

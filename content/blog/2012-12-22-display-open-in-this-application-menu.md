@@ -13,7 +13,7 @@ Macでファイルのコンテキストメニューを開いた時に表示さ�
 
 このようにおかしくなっている表示をきれいな状態に戻したい場合、ターミナルを開いて以下のコマンドを実行することできれいな状態に戻すことができます。
 
-```
+```bash
 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -kill -r -f -all local,system,user
 ```
 

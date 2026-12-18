@@ -222,13 +222,13 @@ $ tree -pugL 1
 
 #### 実行方法（例）
 
-```
+```console
 $ cd ~/src/github.com/ueshita/waifu2x-converter-glsl
 $ waifu2x-converter-glsl -i ~/Documents/test.jpg -m noise_scale -j 8 --scale_ratio 2.0 --noise_level 2
 ```
 
 #### 実行結果
-```
+```text
 Noise reduction (Lv.2) filtering...
 split blocks 2x3 ...
 process block (1,1) ...
@@ -332,7 +332,7 @@ $ waifu2x-converter-cpp -i ~/Documents/test-cpp.jpg -m noise_scale -j 8 --scale_
 ```
 
 #### 実行結果
-```
+```text
 start process block (0,0) ...
 Iteration #1...
 Iteration #2...
@@ -360,7 +360,7 @@ Applicationフォルダなど適当な場所においてください。
 
 この派生版にもwaifu2xが内蔵されていますが、私の環境では下記のエラーで動きませんでした。
 
-```
+```text
 dyld: Library not loaded: /opt/local/lib/libgstbase-1.0.0.dylib`
 ```
 

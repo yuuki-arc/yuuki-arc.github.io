@@ -25,7 +25,7 @@ App StoreからMavericksをダウンロードします。
 下記のコマンドを実行します。  
 カレントディレクトリに Mavericks.dmg が作られます。
 
-```
+```console
 $ gem install iesd
 $ iesd -i /Applications/Install\ OS\ X\ Mavericks.app -o Mavericks.dmg -t BaseSystem
 ```
@@ -38,7 +38,7 @@ $ iesd -i /Applications/Install\ OS\ X\ Mavericks.app -o Mavericks.dmg -t BaseSy
 私のMacは対象だったのでこのコマンドを実行しました。  
 ※ "Mac OS X Mavericks" の箇所は、環境によって異なるかもしれませんが *&lt;vmname&gt;* が入ります。
 
-```
+```console
 $ VBoxManage modifyvm "Mac OS X Mavericks" --cpuidset 00000001 000306a9 00020800 80000201 178bfbff
 ```
 
@@ -46,7 +46,7 @@ $ VBoxManage modifyvm "Mac OS X Mavericks" --cpuidset 00000001 000306a9 00020800
 
 iesd実行時に `--uninstall-extension` のオプションも合わせて指定する必要があるようです。
 
-```
+```console
 $ iesd -i /Applications/Install\ OS\ X\ Mavericks.app -o Mavericks.dmg -t BaseSystem --uninstall-extension AppleTyMCEDriver.kext
 ```
 

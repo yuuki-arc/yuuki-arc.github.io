@@ -26,7 +26,7 @@ Cocos2d for iPhoneのサイトから最新の安定版をダウンロードし�
 ダウンロードしたファイルを解凍します。  
 解凍したフォルダを開くと `install-templates-xcode.sh` というファイルがありますので、ターミナルを開いて実行します。
 
-```terminal
+```console
 $ ./install-templates.sh -u -f
 cocos2d-iphone template installer
 Installing Xcode 4 cocos2d iOS template
@@ -61,7 +61,7 @@ done!
 
 `install-templates.sh` を実行すると下記のようなエラーメッセージが表示される場合があります。
 
-```terminal
+```console
 $ ./install-templates.sh -u -f
 cocos2d-iphone template installer
 Installing Xcode 4 cocos2d iOS template
@@ -146,7 +146,7 @@ done!
 
 エラーメッセージから推測できますが、`mkdir` で *Permission denied* と出てるので、権限回りがあやしいことに気づくと思います。
 
-```terminal
+```console
 $ cd /Users/hoge/Library/Developer/Xcode/
 $ ls -l
 total 1040

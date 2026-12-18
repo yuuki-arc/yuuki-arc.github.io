@@ -25,7 +25,7 @@ Cocos2d-xのサイトから最新の安定版をダウンロードしてきま�
 ダウンロードしたファイルを解凍します。  
 解凍したフォルダを開くと install-templates-xcode.sh というファイルがありますので、ターミナルを開いて実行します。
 
-```
+```console
 $ sudo ./install-templates-xcode.sh
 Password:
 cocos2d-x template installer
