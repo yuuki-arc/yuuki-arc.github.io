@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="post post-full">
   <h1 class="post-title">{{ .Title }}</h1>
-  {{ partial "post-meta.html" . }}
+  {{ if not .Date.IsZero }}{{ partial "post-meta.html" . }}{{ end }}{{/* 日付のないページ（About this site）では日付とタグを出さない */}}
   {{ partial "share.html" . }}
   <div class="content" data-article-body>{{ .Content }}</div>
   {{ partial "share.html" . }}

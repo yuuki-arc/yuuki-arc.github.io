@@ -282,7 +282,6 @@ img.apps-img { display: inline; padding: 4px; margin: 0; }
 /* ---------- フッター、先頭へ戻る ---------- */
 .footer { position: sticky; top: 100vh; padding: 20px 0; background: var(--footer); color: #fff; font-size: 12px; } /* 短いページでも下端に置く */
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
-.footer .credit { color: #95a5a6; }
 .footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer a:hover { color: #fff; }
 .back-to-top {
