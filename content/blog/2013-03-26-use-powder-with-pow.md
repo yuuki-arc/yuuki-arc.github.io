@@ -39,7 +39,7 @@ powder install         # Installs pow
 powder link            # Link a pow
 powder list            # List current pows
 powder log             # Tails the Pow log
-powder no_restarts     # Reset this app&#39;s restart settings
+powder no_restarts     # Reset this app's restart settings
 powder open            # Open a pow in the browser
 powder portmap PORT    # Map a port to an app
 powder prod            # An alias to production
