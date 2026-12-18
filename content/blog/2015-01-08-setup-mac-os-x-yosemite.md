@@ -89,7 +89,7 @@ $ brew file update
 * サービスの自動起動設定(※)は個別に行う必要がある
 
 #### ※ サービスの自動起動設定
-```
+```bash
 ln -sfv /usr/local/opt/mysql55/*.plist ~/Library/LaunchAgents
 ln -sfv /usr/local/opt/jenkins/*.plist ~/Library/LaunchAgents
 ln -sfv /usr/local/opt/memcached/*.plist ~/Library/LaunchAgents
@@ -118,7 +118,7 @@ pipはデフォルトで入っているようです？（ここは最初から�
 1. Dropboxのアプリを起動してローカルにファイルを同期する
 2. Mackupでリストアする
 
-```
+```console
 $ pip install mackup
 $ mackup restore
 ```
@@ -145,7 +145,7 @@ $ brew cask alfred link
 OS Xの環境設定を行います。  
 コマンドで設定できる箇所はコマンドで設定していきます。
 
-```
+```bash
 # Finder - 隠しファイル表示
 defaults write com.apple.finder AppleShowAllFiles -bool yes
 # Finder - タイトルをフルパス表示

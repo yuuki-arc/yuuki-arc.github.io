@@ -26,7 +26,7 @@ Cocos2d for iPhoneのサイトから最新の安定版をダウンロードし�
 ダウンロードしたファイルを解凍します。  
 解凍したフォルダを開くと `install-templates-xcode.sh` というファイルがありますので、ターミナルを開いて実行します。
 
-```terminal
+```console
 $ ./install-templates.sh -u -f
 cocos2d-iphone template installer
 Installing Xcode 4 cocos2d iOS template
@@ -61,7 +61,7 @@ done!
 
 `install-templates.sh` を実行すると下記のようなエラーメッセージが表示される場合があります。
 
-```terminal
+```console
 $ ./install-templates.sh -u -f
 cocos2d-iphone template installer
 Installing Xcode 4 cocos2d iOS template
@@ -70,42 +70,42 @@ Installing Xcode 4 cocos2d iOS template
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/: Permission denied
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocos2d.xctemplate/libs/: Permission denied
 ...copying cocos2d files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocos2d.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocos2d.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocos2d.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocos2d.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshion.xctemplate/libs/: Permission denied
 ...copying CocosDenshion files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshion.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshion.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshion.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshion.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshionextras.xctemplate/libs/: Permission denied
 ...copying CocosDenshionExtras files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshionextras.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_cocosdenshionextras.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_kazmath.xctemplate/libs/: Permission denied
 ...copying Kazmath files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_kazmath.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_kazmath.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_kazmath.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_kazmath.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
 ...copying template files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x&quot; failed: Permission denied (13)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x" failed: Permission denied (13)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
@@ -114,11 +114,11 @@ Installing Xcode 4 Chipmunk iOS template
 ----------------------------------------------------
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_chipmunk.xctemplate/libs/: Permission denied
 ...copying Chipmunk files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_chipmunk.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_chipmunk.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_chipmunk.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_chipmunk.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
@@ -127,11 +127,11 @@ Installing Xcode 4 Box2d iOS template
 ----------------------------------------------------
 mkdir: /Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_box2d.xctemplate/libs/: Permission denied
 ...copying Box2d files
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_box2d.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_box2d.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
-rsync: mkdir &quot;/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_box2d.xctemplate/libs&quot; failed: No such file or directory (2)
+rsync: mkdir "/Users/hoge/Library/Developer/Xcode/Templates/cocos2d v2.x/lib_box2d.xctemplate/libs" failed: No such file or directory (2)
 rsync error: error in file IO (code 11) at /SourceCache/rsync/rsync-42/rsync/main.c(544) [receiver=2.6.9]
 rsync: connection unexpectedly closed (8 bytes received so far) [sender]
 rsync error: error in rsync protocol data stream (code 12) at /SourceCache/rsync/rsync-42/rsync/io.c(452) [sender=2.6.9]
@@ -146,7 +146,7 @@ done!
 
 エラーメッセージから推測できますが、`mkdir` で *Permission denied* と出てるので、権限回りがあやしいことに気づくと思います。
 
-```terminal
+```console
 $ cd /Users/hoge/Library/Developer/Xcode/
 $ ls -l
 total 1040

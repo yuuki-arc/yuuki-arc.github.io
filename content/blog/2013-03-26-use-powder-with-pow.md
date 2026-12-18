@@ -9,7 +9,7 @@ tags: ["powder", "pow", "Ruby on Rails"]
 
 インストールは gem であれば簡単にできます。
 
-```
+```console
 $ gem install powder
 $ rbenv rehash
 ```
@@ -19,7 +19,7 @@ $ rbenv rehash
 
 ## powder コマンド一覧
 
-```
+```console
 $ powder
 Tasks:
 powder always_restart  # Always restart current pow
@@ -39,7 +39,7 @@ powder install         # Installs pow
 powder link            # Link a pow
 powder list            # List current pows
 powder log             # Tails the Pow log
-powder no_restarts     # Reset this app&#39;s restart settings
+powder no_restarts     # Reset this app's restart settings
 powder open            # Open a pow in the browser
 powder portmap PORT    # Map a port to an app
 powder prod            # An alias to production
@@ -64,7 +64,7 @@ powder version         # Shows the version
 
 例えば `powder down` のコマンドを調べたいときは次のようにします。
 
-```
+```console
 $ powder help down
 Usage:
 powder down

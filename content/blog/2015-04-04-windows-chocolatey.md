@@ -35,14 +35,14 @@ Chocolateyは **v0.9.9.x** から大幅にドキュメントが更新されて�
 1. コマンドプロンプトを右クリックして **「管理者として実行」** を選択する
 2. 以下のコマンドを貼り付けて実行
 
-```
+```batch
 @powershell -NoProfile -ExecutionPolicy unrestricted -Command "(iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))) >$null 2>&1" && SET PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin
 ```
 
 実行が終わったら下記のコマンドでインストールされているか確認できます。
 正常にインストールできていれば `Chocolatey v0.9.9.4` が表示されるはずです。
 
-```
+```console
 C:\> clist -lo
 Chocolatey v0.9.9.4
 0 packages installed.
@@ -52,7 +52,7 @@ Chocolatey v0.9.9.4
 理由は、Chocolateyのインストールによって環境変数が追加されるためです。
 追加された環境変数を確実に読み込ませるために、Windowsを再起動しておいたほうが安全だからです。
 
-```
+```text
 ChocolateyInstall=C:\Chocolatey
 Path=...:C:Chocolatey\bin:...
 ```
@@ -67,13 +67,13 @@ Chocolateyはコマンドベースですが、GUIツールも用意されてい�
 **「管理者として実行」しているコマンドプロンプト** で実行します。  
 ※ コマンドプロンプトは「管理者として実行」でないとインストールに失敗します。
 
-```
+```console
 C:\> cinst -y chocolateygui
 ```
 
 いろいろメッセージが流れますが、下記のように成功メッセージが流れていればOKです。
 
-```
+```text
  :
 PowerShell v4.0.20141001
  :
@@ -107,7 +107,7 @@ Chocolatey installed 2/2 package(s). 0 package(s) failed.
 パッケージをインストールします。  
 `-y` をつけるとスクリプト毎の実行確認がでなくなるので楽です。
 
-```
+```console
 C:\> choco install [pkgname]
 C:\> cinst [pkgname]
 C:\> cinst [pkgname] [pkgname] -y
@@ -118,7 +118,7 @@ C:\> cinst [pkgname] [pkgname] -y
 パッケージをアップグレードします。  
 パッケージ名に `all` を指定すると、インストールしているパッケージすべてをアップグレードします。
 
-```
+```console
 C:\> choco upgrade [pkgname]
 C:\> cup [pkgname]
 C:\> cup all
@@ -130,7 +130,7 @@ C:\> cup all
 ただし、Chocolateyの管理対象から外れるだけでファイル自体は残っているため、
 パッケージ毎に推奨される方法で別途アンインストールが必要になります。
 
-```
+```console
 C:\> choco uninstall [pkgname]
 C:\> cuninst [pkgname]
 ```
@@ -141,7 +141,7 @@ C:\> cuninst [pkgname]
 表示されるまで少し時間がかかります。
 `search` も `list` も同じで違いはないです。
 
-```
+```console
 c:\> choco search
 c:\> choco list
 c:\> clist
@@ -151,7 +151,7 @@ c:\> clist
 
 `--localonly`、`-lo`、`-l` をつけることでインストール済みパッケージの一覧を表示できます。
 
-```
+```console
 c:\> choco list --localonly
 c:\> clist -lo
 c:\> clist -l
@@ -161,7 +161,7 @@ c:\> clist -l
 
 コマンド名に `-h` をつけるとそのコマンドのヘルプが参照できます。
 
-```
+```console
 c:\> choco -h
 c:\> choco install -h
 c:\> cinst -h
@@ -171,7 +171,7 @@ c:\> cinst -h
 
 下記のコマンドは非推奨になっているので今後使えなくなります。
 
-```
+```console
 c:\> choco update ...
 c:\> choco version ...
 c:\> cver ...

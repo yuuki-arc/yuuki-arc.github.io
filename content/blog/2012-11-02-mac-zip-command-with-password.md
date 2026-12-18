@@ -7,7 +7,7 @@ tags: ["Mac"]
 
 MacWinZipper (WinArchiver)などのソフトを使わなくとも、簡単なコマンドだけでパスワード付きのzip圧縮ができます。
 
-```
+```console
 $ zip -e -r original.zip original_dir
 Enter password:
 Verify password:

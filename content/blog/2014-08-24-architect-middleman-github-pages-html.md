@@ -11,7 +11,7 @@ Middlemanでサイトを構築するにあたって、大まかな構成は次�
 
 ### ディレクトリ構成
 
-```
+```text
 yuuki-arc.github.io
 ├── Gemfile
 ├── Gemfile.lock
