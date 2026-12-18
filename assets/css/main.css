@@ -75,7 +75,7 @@ img { height: auto; }
 .navbar-nav a:hover { color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); }
 .navbar-nav a[aria-current] { background: rgba(0, 0, 0, .1); }
 .nav-toggle, .nav-toggle-button { display: none; }
-.reading-progress { display: none; position: absolute; left: 0; right: 0; top: 100%; height: 3px; margin-top: 2px; background: var(--green-dark); transform-origin: 0 50%; }
+.reading-progress { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; transform-origin: 0 50%; } /* ナビの内側の下端に白い線 */
 
 @media (max-width: 767px) {
   .navbar-brand { font-size: 26px; }
@@ -304,7 +304,9 @@ img.apps-img { display: inline; padding: 4px; margin: 0; }
   /* 一覧と記事ページで、同じ記事のタイトルと画像は位置と大きさがつながって動く。
      名前（--vt-title / --vt-image）は記事ごとにテンプレートが付ける（transition-names.html） */
   .post-summary .post-title, .post-full .post-title { view-transition-name: var(--vt-title, none); }
-  .post-summary [data-vt-image], .post-full [data-vt-image] { view-transition-name: var(--vt-image, none); }
+  .post-summary [data-vt-image], .post-full [data-vt-image] { view-transition-name: var(--vt-image, none); view-transition-class: vt-image; }
+  /* 移る先の画像は読み込みが間に合わないことがあるので、元の画像は薄めずに動かし、その上に移る先の画像を重ねる（灰色に透けるのを防ぐ） */
+  ::view-transition-old(*.vt-image) { animation: none; }
   ::view-transition-group(navbar) { z-index: 1; } /* 動いているタイトルや画像はナビの下をくぐる */
 
   /* 帯の見出しが現れる */
