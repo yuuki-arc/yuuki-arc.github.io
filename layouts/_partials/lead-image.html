@@ -1,0 +1,12 @@
+{{- /*
+  本文の冒頭 120 字以内にある最初の画像の img タグを返す（なければ空）。
+  一覧のサムネイル（旧サイトと同じ条件）と、一覧から記事へ移るときの画像の「つながる」動きの両方で使う。
+*/ -}}
+{{- $tag := "" -}}
+{{- $content := .Content -}}
+{{- with findRE `<img[^>]*>` $content 1 -}}
+  {{- $img := index . 0 -}}
+  {{- $before := index (split $content $img) 0 -}}
+  {{- if le ($before | plainify | htmlUnescape | countrunes) 120 -}}{{- $tag = $img -}}{{- end -}}
+{{- end -}}
+{{- return $tag -}}

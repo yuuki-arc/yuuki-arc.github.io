@@ -16,6 +16,7 @@
         {{ end }}
       </nav>
     </div>
+    {{ if and .IsPage (eq .Section "blog") }}<div class="reading-progress" aria-hidden="true"></div>{{ end }}{{/* 記事を読み進めた割合（main.css） */}}
   </header>
 
   {{ if ne .Kind "404" }}
