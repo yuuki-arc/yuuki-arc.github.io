@@ -1,0 +1,13 @@
+{{- /*
+  記事の画像を押すと拡大表示する（HTML の popover。JavaScript は使わない）。計画 04 の 2。
+  受け取るもの: img（表示する img タグそのまま）、id（ページ内で一意）、src、alt、class（元の img の class に合わせた見た目用）
+  - 拡大用の画像は開くまで読み込まない（loading="lazy"。popover は開くまで表示されないため）
+  - p の中に置けるよう、div ではなく span と button だけで組む
+  - 記事ページの表示のときだけ enhance-content.html から使う（一覧と RSS には出ない）
+*/ -}}
+<button type="button" class="zoom{{ .class }}" popovertarget="{{ .id }}" aria-label="画像を拡大">{{ .img | safeHTML }}</button>
+{{- /* */ -}}
+<span id="{{ .id }}" popover class="zoom-view"><button type="button" popovertarget="{{ .id }}" popovertargetaction="hide" aria-label="閉じる">{{- /* 拡大時の大きさ: 画面に収まる範囲で、元の画像の 2 倍まで（main.css の .zoom-view img） */ -}}
+{{- $cfg := imageConfig (printf "static%s" .src) -}}
+<img src="{{ .src }}" alt="{{ .alt }}" loading="lazy" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" style="{{ printf "--w: %dpx; --ratio: %.4f;" $cfg.Width (div (float $cfg.Width) $cfg.Height) | safeCSS }}"></button></span>
+{{- /* */ -}}
