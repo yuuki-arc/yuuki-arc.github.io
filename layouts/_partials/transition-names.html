@@ -1,0 +1,8 @@
+{{- /*
+  一覧と記事ページで同じ記事のタイトルと画像に同じ名前を付け、ページを移るときに位置と大きさがつながって動くようにする（View Transitions）。
+  名前は CSS 変数で渡し、main.css の .post-title / [data-vt-image] で view-transition-name に使う。
+*/ -}}
+{{- $id := md5 .RelPermalink | truncate 12 "" -}}
+{{- $s := printf "--vt-title: t-%s;" $id -}}
+{{- if partial "lead-image.html" . -}}{{- $s = printf "%s --vt-image: i-%s;" $s $id -}}{{- end -}}
+{{- return $s -}}

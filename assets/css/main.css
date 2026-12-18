@@ -75,6 +75,7 @@ img { height: auto; }
 .navbar-nav a:hover { color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); }
 .navbar-nav a[aria-current] { background: rgba(0, 0, 0, .1); }
 .nav-toggle, .nav-toggle-button { display: none; }
+.reading-progress { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; transform-origin: 0 50%; } /* ナビの内側の下端に白い線 */
 
 @media (max-width: 767px) {
   .navbar-brand { font-size: 26px; }
@@ -85,7 +86,7 @@ img { height: auto; }
   .nav-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
   .nav-toggle:focus-visible + .nav-toggle-button { outline: 3px solid #fff; }
   .navbar-nav {
-    position: absolute; top: var(--navbar-height); left: 0; right: 0; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
     background: var(--green); border-bottom: 2px solid var(--green-dark); padding: 4px 16px 12px;
     visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s;
@@ -293,11 +294,20 @@ img.apps-img { display: inline; padding: 4px; margin: 0; }
 
 /* ---------- 動き（CSS のみ。非対応のブラウザーでは動かないだけで、表示は崩れない） ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* ページを移るときのなめらかな切り替え（View Transitions） */
+  /* ページを移るときの切り替え（View Transitions）。ページ全体は横へ流れる */
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: .18s ease both fade-out; }
-  ::view-transition-new(root) { animation: .32s var(--ease) both fade-in-up; }
+  ::view-transition-old(root) { animation: .28s var(--ease) both slide-out; }
+  ::view-transition-new(root) { animation: .36s var(--ease) both slide-in; }
+  ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--ease); }
   .navbar { view-transition-name: navbar; }
+
+  /* 一覧と記事ページで、同じ記事のタイトルと画像は位置と大きさがつながって動く。
+     名前（--vt-title / --vt-image）は記事ごとにテンプレートが付ける（transition-names.html） */
+  .post-summary .post-title, .post-full .post-title { view-transition-name: var(--vt-title, none); }
+  .post-summary [data-vt-image], .post-full [data-vt-image] { view-transition-name: var(--vt-image, none); view-transition-class: vt-image; }
+  /* 移る先の画像は読み込みが間に合わないことがあるので、元の画像は薄めずに動かし、その上に移る先の画像を重ねる（灰色に透けるのを防ぐ） */
+  ::view-transition-old(*.vt-image) { animation: none; }
+  ::view-transition-group(navbar) { z-index: 1; } /* 動いているタイトルや画像はナビの下をくぐる */
 
   /* 帯の見出しが現れる */
   .section-title { animation: .6s var(--ease) both fade-in-up; }
@@ -315,7 +325,27 @@ img.apps-img { display: inline; padding: 4px; margin: 0; }
       animation-timeline: scroll(root);
       animation-range: 0 300px;
     }
+    /* スクロールするとナビが少し細くなり、影が濃くなる */
+    .navbar, .navbar-brand {
+      animation: linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+    .navbar { animation-name: navbar-shrink; }
+    .navbar-brand { animation-name: brand-shrink; }
+    /* 記事を読み進めた割合をナビの下の線で示す */
+    .reading-progress {
+      display: block;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
   }
+
+  /* 一覧を開いたとき、先頭の記事から順に少しずつ遅れて現れる（5 件目以降はスクロールで現れる） */
+  .post-summary:nth-child(-n+4) { animation: .6s var(--ease) both fade-in-up; animation-timeline: auto; animation-range: normal; }
+  .post-summary:nth-child(2) { animation-delay: .08s; }
+  .post-summary:nth-child(3) { animation-delay: .16s; }
+  .post-summary:nth-child(4) { animation-delay: .24s; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -324,4 +354,9 @@ img.apps-img { display: inline; padding: 4px; margin: 0; }
 @keyframes fade-in-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-out { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(40px); } }
+@keyframes navbar-shrink { to { height: 48px; box-shadow: 0 4px 18px rgba(0, 0, 0, .18); } }
+@keyframes brand-shrink { to { font-size: 24px; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.9); visibility: hidden; } 1% { visibility: visible; } to { opacity: 1; transform: none; } }

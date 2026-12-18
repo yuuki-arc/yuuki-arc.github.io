@@ -1,18 +1,14 @@
-{{ range .Pages }}
+{{ range $i, $_ := .Pages }}
 {{ $post := . }}
-<article class="post post-summary">
+<article class="post post-summary" style="{{ partial "transition-names.html" . | safeCSS }}">
   <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   {{ partial "post-meta.html" . }}
   {{- /* 旧サイトと同じく、本文の冒頭 120 字以内に画像があれば一覧にも表示する */}}
-  {{ $content := .Content }}
-  {{ with findRE `<img[^>]*>` $content 1 }}
-    {{ $tag := index . 0 }}
-    {{ $before := index (split $content $tag) 0 }}
-    {{ if le ($before | plainify | htmlUnescape | countrunes) 120 }}
-      {{ $src := index (index (findRESubmatch `src="([^"]+)"` $tag 1) 0) 1 }}
-      {{ $alt := "" }}{{ with findRESubmatch `alt="([^"]*)"` $tag 1 }}{{ $alt = index (index . 0) 1 }}{{ end }}
-  <a class="summary-image" href="{{ $post.RelPermalink }}" tabindex="-1"><img src="{{ $src }}" alt="{{ $alt | htmlUnescape }}" loading="lazy"></a>
-    {{ end }}
+  {{- /* 先頭 4 件の画像はすぐ読み込む（一覧へ戻る動きで画像が空のまま動かないように） */}}
+  {{ with partial "lead-image.html" . }}
+    {{ $src := index (index (findRESubmatch `src="([^"]+)"` . 1) 0) 1 }}
+    {{ $alt := "" }}{{ with findRESubmatch `alt="([^"]*)"` . 1 }}{{ $alt = index (index . 0) 1 }}{{ end }}
+  <a class="summary-image" href="{{ $post.RelPermalink }}" tabindex="-1"><img src="{{ $src }}" alt="{{ $alt | htmlUnescape }}"{{ if ge $i 4 }} loading="lazy"{{ end }} data-vt-image></a>
   {{ end }}
   <p class="summary">{{ .Summary | plainify | htmlUnescape | truncate 120 }}</p>
   <a class="btn read-more" href="{{ .RelPermalink }}">Read More{{ partial "icon.html" "angle-right" }}</a>
