@@ -53,7 +53,8 @@ capitalizeListTitles = false
 [markup.highlight]
   style = 'github'
 
-# 旧サイトと同じナビ（Apps はアプリの紹介ページへ直接リンクする）
+# 旧サイトと同じナビ（Apps はアプリの紹介ページへ直接リンクする）。
+# Games は別リポジトリ（games）が公開する /games/ へのリンク
 [[menus.main]]
   name = 'Home'
   pageRef = '/'
@@ -62,6 +63,10 @@ capitalizeListTitles = false
   name = 'Apps'
   pageRef = '/apps/mikumo-burst'
   weight = 20
+[[menus.main]]
+  name = 'Games'
+  url = '/games/'
+  weight = 30
 
 # 旧サイトは画像を /img/ と、/blog/images/・/apps/images/ の両方で公開していた。
 # リポジトリ内のファイルは static/img/ の 1 か所のまま、旧パスにも同じ画像を出力する。
