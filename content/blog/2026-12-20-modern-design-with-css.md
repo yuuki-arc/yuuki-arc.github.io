@@ -1,5 +1,5 @@
 ---
-title: "CSSだけでブログに今風の動きを付けてみた"
+title: "ブログのHugo移行に合わせて取り入れた、JavaScriptなしのモダンなUI"
 date: 2026-12-20T08:30:00+09:00
 slug: "modern-design-with-css"
 tags: ["CSS", "View Transitions", "Hugo"]
